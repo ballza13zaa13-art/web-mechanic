@@ -1,0 +1,4531 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>วิชา งานเขียนแบบเมคคาทรอนิกส์: การเขียนแบบชิ้นส่วนเครื่องกลด้วยโปรแกรม SOLIDWORKS (ปวช.1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f5f2eb;
+      --bg-surface: #ffffff;
+      --bg-slide: #ffffff url('assets/slide_bg.png') no-repeat center center / cover;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card-hover: #fffdf7;
+      --border-color: rgba(217, 119, 6, 0.22);
+      --border-accent: rgba(217, 119, 6, 0.55);
+      --text-main: #1c1917;
+      --text-muted: #44403c;
+      --text-dim: #78716c;
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --primary-glow: rgba(245, 158, 11, 0.25);
+      --secondary: #ea580c;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.25);
+      --success: #15803d;
+      --danger: #dc2626;
+      --font-heading: 'Kanit', sans-serif;
+      --font-body: 'Sarabun', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 12px 35px -5px rgba(180, 83, 9, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+      --shadow-glow: 0 0 35px -5px var(--primary-glow);
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #141210;
+      --bg-surface: #1c1917;
+      --bg-slide: #1c1917 linear-gradient(135deg, rgba(217, 119, 6, 0.15) 0%, transparent 40%, rgba(234, 88, 12, 0.18) 100%);
+      --bg-card: #292524;
+      --bg-card-hover: #352f2c;
+      --border-color: rgba(245, 158, 11, 0.2);
+      --border-accent: rgba(245, 158, 11, 0.5);
+      --text-main: #fef3c7;
+      --text-muted: #d6d3d1;
+      --text-dim: #a8a29e;
+      --primary: #fbbf24;
+      --primary-dark: #f59e0b;
+      --primary-glow: rgba(251, 191, 36, 0.25);
+      --secondary: #fb923c;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.25);
+      --shadow-card: 0 12px 28px -5px rgba(0, 0, 0, 0.65);
+      --shadow-glow: 0 0 35px -5px var(--primary-glow);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      user-select: none;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Top Progress Bar */
+    .progress-bar-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: rgba(217, 119, 6, 0.1);
+      z-index: 100;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #c2410c, #d97706, #fbbf24);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Header Nav */
+    .header-bar {
+      position: fixed;
+      top: 5px;
+      left: 0;
+      width: 100%;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 2px 10px rgba(180, 83, 9, 0.05);
+      z-index: 90;
+    }
+
+    [data-theme="dark"] .header-bar {
+      background: rgba(28, 25, 23, 0.92);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.35);
+    }
+
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title span.sub {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-icon {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 13px;
+      font-family: var(--font-heading);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: var(--primary);
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #fde68a;
+    }
+
+    /* Main Stage */
+    .deck-container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 75px 24px 75px 24px;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      width: calc(100% - 48px);
+      max-width: 1400px;
+      height: calc(100vh - 150px);
+      background: var(--bg-slide);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      padding: 36px 48px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.97) translateY(10px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
+      overflow-y: auto;
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-family: var(--font-heading);
+    }
+
+    .slide-tag::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--primary);
+    }
+
+    .slide-title {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .slide-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .slide-badge-category {
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #92400e;
+      font-weight: 600;
+      font-family: var(--font-heading);
+    }
+
+    /* Slide Body Layouts */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      gap: 32px;
+      min-height: 0;
+    }
+
+    .col-left {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .col-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .grid-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      width: 100%;
+    }
+
+    .grid-4col {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+
+    /* Visual Components */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(180, 83, 9, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-accent);
+      box-shadow: 0 8px 24px rgba(180, 83, 9, 0.1);
+    }
+
+    .card-accent {
+      border-left: 4px solid var(--primary);
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-icon {
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    .card-text {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .list-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--bg-card);
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1.5px solid #d97706;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content strong {
+      display: block;
+      color: var(--text-main);
+      font-family: var(--font-heading);
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .step-content p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* Image Display Frame */
+    .img-box {
+      width: 100%;
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(180, 83, 9, 0.08);
+      position: relative;
+    }
+
+    .img-box img {
+      max-width: 100%;
+      max-height: 380px;
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+      background: #ffffff;
+    }
+
+    .img-box img:hover {
+      transform: scale(1.02);
+    }
+
+    .img-caption {
+      width: 100%;
+      background: #fffbeb;
+      color: #78350f;
+      padding: 8px 14px;
+      font-size: 13px;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+      font-family: var(--font-heading);
+      font-weight: 500;
+    }
+
+    /* Key Badge */
+    .kbd {
+      display: inline-block;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 2px 0 #d97706;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-heading);
+    }
+
+    .pill-blue,
+    .pill-amber {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .pill-orange {
+      background: #ffedd5;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+    }
+
+    .pill-green {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .pill-red {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* Tables */
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-card);
+      font-size: 14px;
+    }
+
+    .tech-table th {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 10px 14px;
+      font-family: var(--font-heading);
+      text-align: left;
+      font-weight: 700;
+      border-bottom: 2px solid #f59e0b;
+    }
+
+    [data-theme="dark"] .tech-table th {
+      background: rgba(180, 83, 9, 0.3);
+      color: #fde68a;
+      border-bottom-color: #d97706;
+    }
+
+    .tech-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .tech-table tr:hover td {
+      background: rgba(245, 158, 11, 0.08);
+      color: var(--text-main);
+    }
+
+    /* Hero Title Slide */
+    .slide-hero {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: var(--bg-slide);
+      padding: 40px 60px;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .hero-title .gradient-text {
+      background: linear-gradient(135deg, #b45309 0%, #d97706 45%, #f59e0b 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 840px;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 30px;
+      padding: 16px 28px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 15px rgba(180, 83, 9, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    [data-theme="dark"] .hero-meta {
+      background: rgba(41, 37, 36, 0.9);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .meta-item .label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-item .val {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Bottom Control Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-color);
+      box-shadow: 0 -2px 10px rgba(180, 83, 9, 0.05);
+      z-index: 90;
+    }
+
+    [data-theme="dark"] .bottom-bar {
+      background: rgba(28, 25, 23, 0.92);
+    }
+
+    .nav-hints {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    .nav-hints span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 10px rgba(180, 83, 9, 0.35);
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(180, 83, 9, 0.5);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-nav.btn-prev {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      box-shadow: none;
+    }
+
+    .btn-nav.btn-prev:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+      border-color: var(--primary);
+    }
+
+    /* Modal Lightbox for Images */
+    .lightbox-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(28, 25, 23, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      flex-direction: column;
+    }
+
+    .lightbox-modal.active {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      border: 1px solid var(--border-color);
+      background: #fff;
+    }
+
+    .lightbox-caption {
+      margin-top: 16px;
+      color: #fff;
+      font-family: var(--font-heading);
+      font-size: 16px;
+      background: rgba(28, 25, 23, 0.8);
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .lightbox-close:hover {
+      background: var(--danger);
+    }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(28, 25, 23, 0.88);
+      backdrop-filter: blur(12px);
+      z-index: 150;
+      display: none;
+      flex-direction: column;
+      padding: 30px 40px;
+    }
+
+    .overview-modal.active {
+      display: flex;
+    }
+
+    .overview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 16px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    .overview-item {
+      background: #292524;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .overview-item:hover,
+    .overview-item.current {
+      border-color: var(--primary);
+      background: #352f2c;
+      transform: translateY(-2px);
+    }
+
+    .overview-item.current {
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    .overview-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .overview-item-title {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      color: #fef3c7;
+      line-height: 1.4;
+    }
+
+    /* Speaker Notes Pane */
+    .notes-pane {
+      position: fixed;
+      bottom: 60px;
+      right: 20px;
+      width: 380px;
+      max-height: 250px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      z-index: 80;
+      display: none;
+      box-shadow: 0 10px 30px rgba(180, 83, 9, 0.15);
+      overflow-y: auto;
+    }
+
+    [data-theme="dark"] .notes-pane {
+      background: rgba(28, 25, 23, 0.95);
+    }
+
+    .notes-title {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notes-content {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Mode Badges & Buttons */
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-family: var(--font-heading);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .mode-pill.student {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .mode-pill.teacher {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+      box-shadow: 0 0 12px rgba(22, 163, 74, 0.25);
+    }
+
+    .teacher-only {
+      display: none !important;
+    }
+
+    body.is-teacher .teacher-only {
+      display: inline-flex !important;
+    }
+
+    body.is-teacher .teacher-only-block {
+      display: block !important;
+    }
+
+    .teacher-only-block {
+      display: none !important;
+    }
+
+    /* Interactive Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-group label {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .tech-input,
+    .tech-textarea,
+    .tech-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .tech-input:focus,
+    .tech-textarea:focus,
+    .tech-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .tech-textarea {
+      resize: vertical;
+      min-height: 62px;
+    }
+
+    /* 20-Question Exam UI */
+    .exam-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .exam-sticky-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+    }
+
+    .exam-q-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .exam-q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .exam-q-card.answered {
+      border-color: rgba(217, 119, 6, 0.5);
+    }
+
+    .exam-q-card.unanswered-highlight {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+    }
+
+    .exam-q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .exam-q-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .exam-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .exam-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .exam-option:hover {
+      border-color: var(--primary);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .exam-option input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .exam-option.selected {
+      border-color: var(--primary);
+      background: rgba(245, 158, 11, 0.15);
+      font-weight: 600;
+    }
+
+    .exam-option.correct-mark {
+      border-color: #16a34a;
+      background: rgba(22, 163, 74, 0.12);
+      color: #15803d;
+    }
+
+    .exam-option.wrong-mark {
+      border-color: #dc2626;
+      background: rgba(220, 38, 38, 0.12);
+      color: #b91c1c;
+    }
+
+    /* Teacher Dashboard Modal */
+    .dashboard-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.85);
+      backdrop-filter: blur(10px);
+      z-index: 180;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .dashboard-modal.active {
+      display: flex;
+    }
+
+    .dashboard-panel {
+      width: 100%;
+      max-width: 1280px;
+      height: 92vh;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .dashboard-top {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-card);
+    }
+
+    .dashboard-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-family: var(--font-heading);
+    }
+
+    .kpi-value {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 12px;
+      background: rgba(120, 113, 108, 0.15);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+      border-radius: 6px;
+      transition: width 0.4s ease;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .mobile-student-cards {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Inspector & Login Modals */
+    .center-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 210;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .center-modal.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-card.wide {
+      max-width: 960px;
+    }
+
+    /* Mobile Quick Bar */
+    .mobile-quick-bar {
+      display: none;
+    }
+
+    /* Responsive Media Queries (Tablets & Smartphones) */
+    @media (max-width: 960px) {
+      .brand-title span.sub {
+        display: none;
+      }
+      .slide {
+        padding: 24px 24px;
+      }
+      .grid-3col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+      .exam-q-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-bar {
+        padding: 0 12px;
+        height: 52px;
+      }
+      .brand-badge {
+        display: none;
+      }
+      .brand-title {
+        font-size: 13.5px;
+        max-width: 130px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .header-actions {
+        gap: 5px;
+      }
+      .btn-icon {
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+      .hide-mobile {
+        display: none !important;
+      }
+      .mode-pill {
+        padding: 4px 9px;
+        font-size: 11.5px;
+      }
+      .slide-counter {
+        font-size: 11.5px;
+        padding: 3px 7px;
+      }
+
+      .mobile-quick-bar {
+        position: fixed;
+        top: 57px;
+        left: 0;
+        width: 100%;
+        height: 40px;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 6px;
+        z-index: 89;
+        gap: 4px;
+      }
+
+      .mobile-quick-btn {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: var(--font-heading);
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 5px 4px;
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+        text-align: center;
+      }
+
+      .mobile-quick-btn.active {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .deck-container {
+        padding: 104px 8px 66px 8px;
+      }
+
+      .slide {
+        width: calc(100% - 16px);
+        height: calc(100vh - 170px);
+        padding: 18px 14px;
+        border-radius: 14px;
+      }
+
+      .slide-hero {
+        padding: 20px 14px;
+        justify-content: flex-start;
+      }
+
+      .hero-badge-row {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+
+      .hero-title {
+        font-size: 24px;
+      }
+
+      .hero-desc {
+        font-size: 14px;
+        margin-bottom: 18px;
+      }
+
+      .hero-meta {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        padding: 12px;
+      }
+
+      .hero-meta .meta-item {
+        border: none !important;
+        padding: 0 !important;
+      }
+
+      .hero-cards-row {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px !important;
+      }
+
+      .slide-header {
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+      }
+
+      .slide-title {
+        font-size: 19px;
+      }
+
+      .slide-subtitle {
+        font-size: 12.5px;
+      }
+
+      .slide-body {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .grid-2col,
+      .grid-3col,
+      .grid-4col,
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .card {
+        padding: 14px;
+      }
+
+      .card-title {
+        font-size: 16px;
+      }
+
+      .card-text {
+        font-size: 13.5px;
+      }
+
+      .img-box img {
+        max-height: 220px;
+      }
+
+      .bottom-bar {
+        height: 58px;
+        padding: 0 12px;
+      }
+
+      .nav-hints {
+        display: none;
+      }
+
+      .controls-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .btn-nav {
+        padding: 9px 14px;
+        font-size: 13px;
+        flex: 1;
+        justify-content: center;
+      }
+
+      #shareModalGrid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .table-wrap {
+        display: none;
+      }
+
+      .mobile-student-cards {
+        display: flex;
+      }
+
+      .dashboard-panel {
+        height: 96vh;
+      }
+
+      .dashboard-top {
+        padding: 12px 14px;
+      }
+
+      .dashboard-body {
+        padding: 14px;
+      }
+
+      .notes-pane {
+        width: calc(100vw - 24px);
+        right: 12px;
+        bottom: 64px;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        overflow: visible;
+        background: #fff;
+        color: #000;
+      }
+
+      .header-bar,
+      .bottom-bar,
+      .progress-bar-container,
+      .notes-pane {
+        display: none !important;
+      }
+
+      .deck-container {
+        padding: 0;
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .slide {
+        position: relative;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100vh !important;
+        page-break-after: always;
+        break-after: page;
+        border: none;
+        box-shadow: none;
+        padding: 40px;
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      .card,
+      .step-item {
+        background: #fdfaf5 !important;
+        border: 1px solid #fed7aa !important;
+        color: #000 !important;
+      }
+
+      .card-text,
+      .step-content p,
+      .slide-subtitle {
+        color: #334155 !important;
+      }
+    }
+  </style>
+</head>
+
+<body data-theme="amber">
+
+  <!-- Top Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Header Bar -->
+  <header class="header-bar">
+    <div class="brand">
+      <div class="brand-badge">วิชาเมคคาทรอนิกส์</div>
+      <div class="brand-title">
+        งานเขียนแบบเมคคาทรอนิกส์
+        <span class="sub">| SOLIDWORKS สำหรับเขียนแบบชิ้นส่วนเครื่องกล (ปวช.1)</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="mode-pill student" id="btnModeSwitch" title="สลับโหมดนักศึกษา / โหมดครูผู้สอน">
+        👨‍🎓 โหมดนักศึกษา
+      </button>
+      <button class="btn-icon teacher-only" id="btnTeacherDash"
+        style="background: linear-gradient(135deg, #15803d, #166534); color: #fff; border: none; font-weight: 600;"
+        title="เปิดแดชบอร์ดตรวจคำตอบและคะแนนนักศึกษา">
+        📊 แดชบอร์ดครู
+      </button>
+      <button class="btn-icon hide-mobile" id="btnJumpExam"
+        style="background: #fef3c7; color: #92400e; border-color: #f59e0b; font-weight: 600;"
+        title="ไปที่แบบทดสอบ 20 ข้อ">
+        📝 ข้อสอบ 20 ข้อ
+      </button>
+      <button class="btn-icon hide-mobile" id="btnShare"
+        style="background: linear-gradient(135deg, #d97706, #b45309); color: #fff; border: none; font-weight: 600;"
+        title="แชร์เว็บให้นักศึกษาเปิดดู">
+        🔗 แชร์
+      </button>
+      <span class="slide-counter" id="slideCounter">01 / 23</span>
+      <button class="btn-icon teacher-only hide-mobile" id="btnNotes" title="บันทึกผู้สอน (กดคีย์ S)">
+        📝 โน้ตผู้สอน
+      </button>
+      <button class="btn-icon hide-mobile" id="btnOverview" title="ผังสไลด์ทั้งหมด (กดคีย์ O)">
+        ▦ ภาพรวม
+      </button>
+      <button class="btn-icon" id="btnTheme" title="สลับโหมดมืด/สว่าง">
+        🌓
+      </button>
+      <button class="btn-icon hide-mobile" id="btnFullscreen" title="เต็มจอ (กดคีย์ F)">
+        ⛶
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Quick Navigation Bar -->
+  <nav class="mobile-quick-bar" id="mobileQuickBar">
+    <button class="mobile-quick-btn active" onclick="updateSlide(0)">📖 สไลด์เรียน</button>
+    <button class="mobile-quick-btn" onclick="jumpToSlideById('slideExercise')">✏️ แบบฝึกหัด 4 ข้อ</button>
+    <button class="mobile-quick-btn" onclick="jumpToSlideById('slideExam')">📝 ข้อสอบ 20 ข้อ</button>
+    <button class="mobile-quick-btn" onclick="toggleOverview()">▦ ผังหน้า</button>
+  </nav>
+
+  <!-- Deck Container -->
+  <main class="deck-container">
+
+    <!-- SLIDE 1: Cover Page -->
+    <section class="slide slide-hero active" data-title="หน้าปกหลักสูตร"
+      data-notes="ยินดีต้อนรับนักศึกษา ปวช.1 สู่รายวิชางานเขียนแบบเมคคาทรอนิกส์ การเรียนรู้โปรแกรม SOLIDWORKS จะเป็นรากฐานสำคัญของการเป็นช่างเทคนิคที่สามารถเปลี่ยนไอเดียในหัวให้ออกมาเป็นชิ้นส่วนเครื่องกลที่ผลิตได้จริง">
+      <div class="hero-badge-row">
+        <span class="tag-pill pill-blue">หลักสูตรประกาศนียบัตรวิชาชีพ (ปวช.)</span>
+        <span class="tag-pill pill-green">สาขาวิชาเมคคาทรอนิกส์และหุ่นยนต์</span>
+        <span class="tag-pill pill-amber">หน่วยที่ 1: พื้นฐาน 3D CAD</span>
+      </div>
+      <h1 class="hero-title">
+        งานเขียนแบบ<span class="gradient-text">เมคคาทรอนิกส์</span><br>
+        การเขียนแบบชิ้นส่วนเครื่องกลด้วยโปรแกรม SOLIDWORKS
+      </h1>
+      <p class="hero-desc">
+        เรียนรู้หลักการเขียนแบบวิศวกรรม 3 มิติ จากเส้นร่าง 2D สู่การขึ้นรูปโมเดลชิ้นส่วนเครื่องกล (Part),
+        การประกอบกลไก (Assembly), การสร้างแบบสั่งงานสำหรับผลิต (Drawing) และแนวคิดวิศวกรรมย้อนรอย (Reverse Engineering)
+      </p>
+
+      <div class="hero-cards-row" style="display: flex; gap: 20px; align-items: center; margin-bottom: 25px;">
+        <div
+          style="background: rgba(255,255,255,0.92); padding: 12px 20px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(180, 83, 9, 0.08); display: flex; align-items: center; gap: 14px;">
+          <img src="images/img_002.jpg" alt="SolidWorks 3D Cube" style="height: 50px; border-radius: 6px;">
+          <div style="text-align: left;">
+            <div style="font-weight: bold; color: var(--text-main); font-family: var(--font-heading);">SOLIDWORKS CAD 3D
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">Parametric Feature-Based Modeling</div>
+          </div>
+        </div>
+        <div
+          style="background: rgba(255,255,255,0.92); padding: 12px 20px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(180, 83, 9, 0.08); display: flex; align-items: center; gap: 14px;">
+          <img src="images/img_003.jpg" alt="MARA Logo" style="height: 50px; border-radius: 6px;">
+          <div style="text-align: left;">
+            <div style="font-weight: bold; color: var(--text-main); font-family: var(--font-heading);">
+              สถาบันพัฒนาบุคลากร MARA</div>
+            <div style="font-size: 12px; color: var(--text-muted);">ศูนย์ความเป็นเลิศระบบอัตโนมัติและหุ่นยนต์</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="label">ระดับชั้น</span>
+          <span class="val">ปวช. ชั้นปีที่ 1</span>
+        </div>
+        <div class="meta-item"
+          style="border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); padding: 0 24px;">
+          <span class="label">เวลาเรียน</span>
+          <span class="val">ทฤษฎี & ปฏิบัติ</span>
+        </div>
+        <div class="meta-item">
+          <span class="label">ซอฟต์แวร์ที่ใช้</span>
+          <span class="val">SOLIDWORKS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Objectives -->
+    <section class="slide" data-title="วัตถุประสงค์การเรียนรู้"
+      data-notes="ชี้แจงสมรรถนะรายวิชาที่นักศึกษาต้องได้รับหลังจากจบบทเรียนนี้ ทั้งความรู้ความเข้าใจ ทักษะการปฏิบัติงาน และเจตคติที่ดีต่องานเขียนแบบ">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Core Competencies</div>
+          <h2 class="slide-title">วัตถุประสงค์และสมรรถนะการเรียนรู้</h2>
+          <div class="slide-subtitle">เป้าหมายที่นักศึกษา ปวช.1 ต้องสามารถปฏิบัติได้หลังจบบทเรียนนี้</div>
+        </div>
+        <div class="slide-badge-category">หน่วยการเรียนรู้ที่ 1</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2col">
+          <div class="card card-accent">
+            <div class="card-title"><span class="card-icon">🎯</span> 1. ความรู้ความเข้าใจ (Knowledge)</div>
+            <div class="card-text">
+              <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+                <li>อธิบายความหมายและบทบาทของโปรแกรม SOLIDWORKS ในอุตสาหกรรมเมคคาทรอนิกส์ได้</li>
+                <li>จำแนกโครงสร้าง 3 ส่วนหลัก: Part, Assembly และ Drawing ได้ถูกต้อง</li>
+                <li>บอกความแตกต่างระหว่างแบบร่าง 2 มิติ (2D Sketch) และโมเดล 3 มิติ (3D Feature) ได้</li>
+                <li>เข้าใจหลักการของวิศวกรรมย้อนรอย (Reverse Engineering) และความสำคัญต่อประเทศ</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card card-accent" style="border-left-color: var(--secondary);">
+            <div class="card-title"><span class="card-icon">🛠️</span> 2. ทักษะการปฏิบัติงาน (Skills)</div>
+            <div class="card-text">
+              <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+                <li>ตั้งค่าหน่วยมาตรฐานของแบบงานเป็นมิลลิเมตร (MMGS) ได้อย่างถูกต้อง</li>
+                <li>ใช้เมาส์ 3 ปุ่ม และคีย์ลัดในการซูม เลื่อน และหมุนมุมมองโมเดลได้อย่างคล่องแคล่ว</li>
+                <li>ใช้คำสั่งสเก็ตช์ 2D และผูกมัดขนาด (Smart Dimension) ให้เป็นสถานะ Fully Defined ได้</li>
+                <li>ขึ้นรูปชิ้นงาน 3D ด้วยคำสั่ง Extrude, Cut, Revolve, Fillet และ Chamfer ได้ตามแบบสั่งงาน</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card card-accent" style="border-left-color: var(--accent);">
+            <div class="card-title"><span class="card-icon">⚙️</span> 3. การประยุกต์ใช้ในงานกลไก (Integration)</div>
+            <div class="card-text">
+              <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+                <li>สามารถนำชิ้นส่วนเดี่ยว (Part) มาประกอบกันเป็นชุดกลไก (Assembly) ด้วยคำสั่ง Mate</li>
+                <li>ตรวจสอบการติดขัดและการชนกันของชิ้นส่วนกลไกด้วยฟังก์ชัน Interference Detection</li>
+                <li>สร้างแบบสั่งงาน 2 มิติ (2D Drawing) มีภาพฉาย 3 ด้าน ภาพตัด และตารางรายการวัสดุ (BOM)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card card-accent" style="border-left-color: var(--success);">
+            <div class="card-title"><span class="card-icon">⭐</span> 4. กิจนิสัยและความปลอดภัย (Attitude)</div>
+            <div class="card-text">
+              <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+                <li>มีความละเอียดรอบคอบในการกำหนดขนาดและพิกัดความเผื่อ (Tolerances)</li>
+                <li>มีระเบียบวินัยในการจัดเก็บไฟล์งานอย่างเป็นระบบตามมาตรฐานวิชาชีพช่าง</li>
+                <li>ตระหนักถึงกฎหมายทรัพย์สินทางปัญญาในการศึกษาและพัฒนานวัตกรรมย้อนรอย</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: What is SOLIDWORKS -->
+    <section class="slide" data-title="SOLIDWORKS คืออะไร?"
+      data-notes="อธิบายคำว่า Parametric 3D CAD ให้นักศึกษาเข้าใจง่ายๆ ว่าถ้าเราเปลี่ยนขนาดตัวเลข โมเดล 3D และภาพฉาย 2D จะอัปเดตตามอัตโนมัติ ช่วยลดความผิดพลาดในการสื่อสารงานช่าง">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Introduction & Background</div>
+          <h2 class="slide-title">SOLIDWORKS คืออะไร? มีหน้าที่อย่างไร?</h2>
+          <div class="slide-subtitle">ซอฟต์แวร์ออกแบบทางวิศวกรรม 3 มิติ มาตรฐานสากลในวงการอุตสาหกรรม</div>
+        </div>
+        <div class="slide-badge-category">ความรู้พื้นฐาน</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="card">
+            <div class="card-title"><span class="card-icon">💡</span> นิยามของ SOLIDWORKS</div>
+            <div class="card-text">
+              <strong>SOLIDWORKS</strong> เป็นโปรแกรมออกแบบเขียนแบบ 2 มิติ และ 3 มิติ ชนิด <em>Parametric Feature-Based
+                Solid Modeling</em> ที่ถูกพัฒนาขึ้นเพื่อช่วยวิศวกรและช่างเทคนิคลดระยะเวลาในการออกแบบ
+              และลดข้อผิดพลาดจากการสื่อสารระหว่างการผลิตจริง
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="card-icon">⚡</span> ฟังก์ชันหลักในการทำงานของโปรแกรม</div>
+            <div class="card-text">
+              <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                <li><strong>การสร้าง Part Solid:</strong> ใช้วิธี Surface Modeling และ Solid Modeling
+                  ในการขึ้นรูปทรงเรขาคณิต</li>
+                <li><strong>Assembly Modeling:</strong> ประกอบชิ้นส่วน 3 มิติเข้าด้วยกัน ตรวจจับจุดติดขัด (Interference)
+                </li>
+                <li><strong>Drawing:</strong> สร้างภาพฉาย 2 มิติจากโมเดล 3 มิติโดยอัตโนมัติ บันทึกเป็น <code>.dwg</code>
+                  หรือส่งฝ่ายผลิตได้ทันที</li>
+                <li><strong>Simulation & Motion:</strong> ทดสอบการเคลื่อนที่ การรับแรง และจำลองการทำงานกลไกเสมือนจริง
+                </li>
+                <li><strong>Sheet Metal & Welded:</strong> ออกแบบงานแผ่นโลหะพับและโครงสร้างงานเชื่อมมาตรฐาน</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="img-box">
+            <img src="images/img_013.jpg" alt="Bevel Gear 3D Model">
+            <div class="img-caption">ภาพจำลองชิ้นส่วนเฟืองดอกจอก (Bevel Gear) 3 มิติที่ออกแบบด้วย SOLIDWORKS</div>
+          </div>
+          <div class="card" style="width: 100%; border-left: 4px solid var(--accent);">
+            <div style="font-weight: 600; color: var(--accent); font-family: var(--font-heading); margin-bottom: 4px;">
+              📌 จุดเด่นสำหรับช่างเมคคาทรอนิกส์:</div>
+            <div style="font-size: 13px; color: var(--text-muted);">
+              สามารถออกแบบชิ้นส่วนเครื่องกลควบคู่กับงานระบบไฟฟ้า (ECAD/MCAD Collaboration)
+              ทำให้เดินสายไฟและวางตำแหน่งเซนเซอร์ได้อย่างแม่นยำ
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Three Core Modules -->
+    <section class="slide" data-title="3 เสาหลักของ SOLIDWORKS"
+      data-notes="เน้นย้ำความสัมพันธ์ของ 3 ไฟล์: .sldprt (ชิ้นเดียว) -> .sldasm (หลายชิ้นประกอบกัน) -> .slddrw (แบบกระดาษสั่งผลิต) ถ้าแก้ Part ในไฟล์แรก ไฟล์ที่เหลือจะอัปเดตตามทั้งหมด">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Core Architecture</div>
+          <h2 class="slide-title">3 ส่วนประกอบหลักในการเขียนแบบ (Part, Assembly, Drawing)</h2>
+          <div class="slide-subtitle">โครงสร้างไฟล์และการเชื่อมโยงข้อมูลแบบอัตโนมัติ (Bi-Directional Associativity)
+          </div>
+        </div>
+        <div class="slide-badge-category">โครงสร้างระบบ</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3col">
+          <div class="card"
+            style="border-top: 4px solid #f59e0b; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div style="background: rgba(56, 189, 248, 0.1); padding: 16px; border-radius: 50%; margin-bottom: 12px;">
+              <img src="images/img_004.jpg" alt="Part Icon" style="width: 60px; height: 60px; object-fit: contain;">
+            </div>
+            <div class="card-title" style="justify-content: center;">1. ชิ้นส่วนเดี่ยว (PART)</div>
+            <span class="tag-pill pill-blue" style="margin-bottom: 12px;">นามสกุล .sldprt</span>
+            <div class="card-text" style="font-size: 14px; text-align: left;">
+              <p>จุดเริ่มต้นของทุกงานเขียนแบบ คือการสร้างชิ้นส่วนพื้นฐานทีละชิ้น เช่น เพลา, สกรู, ฐานรอง, แผ่นยึด</p>
+              <p style="margin-top: 8px;"><strong>กระบวนการ:</strong><br>เริ่มจาก 2D Sketch บนระนาบ แล้วดึงยืด (Extrude)
+                หรือหมุน (Revolve) ให้เกิดเป็นเนื้อวัตถุ 3 มิติ</p>
+            </div>
+          </div>
+
+          <div class="card"
+            style="border-top: 4px solid #ea580c; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div style="background: rgba(129, 140, 248, 0.1); padding: 16px; border-radius: 50%; margin-bottom: 12px;">
+              <div
+                style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 32px;">
+                🧩</div>
+            </div>
+            <div class="card-title" style="justify-content: center;">2. ชิ้นงานประกอบ (ASSEMBLY)</div>
+            <span class="tag-pill pill-green" style="margin-bottom: 12px;">นามสกุล .sldasm</span>
+            <div class="card-text" style="font-size: 14px; text-align: left;">
+              <p>การนำไฟล์ Part หลายๆ ชิ้นมารวมเข้าด้วยกันในพื้นที่ 3 มิติ เพื่อจำลองเป็นเครื่องจักรหรือกลไกที่สมบูรณ์
+              </p>
+              <p style="margin-top: 8px;"><strong>กระบวนการ:</strong><br>ใช้คำสั่ง <em>Mate</em> ในการกำหนดความสัมพันธ์
+                เช่น หน้าสัมผัสชนกัน, เพลาสวมในรู, การเว้นระยะห่าง</p>
+            </div>
+          </div>
+
+          <div class="card"
+            style="border-top: 4px solid #f59e0b; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div style="background: rgba(245, 158, 11, 0.1); padding: 16px; border-radius: 50%; margin-bottom: 12px;">
+              <div
+                style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 32px;">
+                📐</div>
+            </div>
+            <div class="card-title" style="justify-content: center;">3. แบบสั่งงาน (DRAWING)</div>
+            <span class="tag-pill pill-amber" style="margin-bottom: 12px;">นามสกุล .slddrw</span>
+            <div class="card-text" style="font-size: 14px; text-align: left;">
+              <p>การแปลงโมเดล 3 มิติลงบนกระดาษแบบสั่งงานมาตรฐาน เพื่อส่งให้ช่างกลึง ช่างกัด CNC นำไปผลิตจริง</p>
+              <p style="margin-top: 8px;"><strong>กระบวนการ:</strong><br>สร้างภาพฉาย 3 ด้าน (Orthographic Views), ภาพตัด
+                (Section View), บอกขนาด (Dimension) และสร้างตาราง BOM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 2D vs 3D -->
+    <section class="slide" data-title="ข้อแตกต่างระหว่าง 2D และ 3D"
+      data-notes="อธิบายให้นักศึกษาเห็นภาพว่า 2D คือภาพแบนๆ เหมือนมองกระดาษ ส่วน 3D ใน SolidWorks คือแบบจำลองดิจิทัลที่มีเนื้อจริง สามารถคำนวณน้ำหนัก ศูนย์ถ่วง และแรงกระทำได้">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Fundamental Concepts</div>
+          <h2 class="slide-title">2D และ 3D แตกต่างกันอย่างไรในงานเขียนแบบ?</h2>
+          <div class="slide-subtitle">การเปลี่ยนผ่านจากงานเขียนแบบดั้งเดิมสู่โลกเมคคาทรอนิกส์ยุค 4.0</div>
+        </div>
+        <div class="slide-badge-category">มิติทางเรขาคณิต</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <table class="tech-table">
+            <thead>
+              <tr>
+                <th style="width: 25%;">หัวข้อเปรียบเทียบ</th>
+                <th style="width: 37.5%; color: var(--primary);">การเขียนแบบ 2 มิติ (2D CAD)</th>
+                <th style="width: 37.5%; color: var(--secondary);">การขึ้นรูป 3 มิติ (3D Solid)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>แกนพิกัด (Axis)</strong></td>
+                <td>มีเฉพาะแกน X และ Y (ระนาบ 2 แกน)</td>
+                <td>มีแกน X, Y และ Z (ปริมาตร 3 แกน)</td>
+              </tr>
+              <tr>
+                <td><strong>คุณสมบัติทางกายภาพ</strong></td>
+                <td>เป็นเพียงเส้นลายเส้น ไม่มีมวล</td>
+                <td>คำนวณปริมาตร น้ำหนัก จุดศูนย์ถ่วง (Center of Mass) ได้</td>
+              </tr>
+              <tr>
+                <td><strong>การตรวจสอบข้อผิดพลาด</strong></td>
+                <td>ต้องใช้จินตนาการของช่างสูง เสี่ยงผลิตผิด</td>
+                <td>มองเห็นรูปร่างเสมือนจริง หมุนดูได้รอบทิศทาง</td>
+              </tr>
+              <tr>
+                <td><strong>การประกอบกลไก</strong></td>
+                <td>จำลองการเคลื่อนไหวไม่ได้</td>
+                <td>ทดสอบการชนกัน (Clash Detection) และการเคลื่อนไหวได้</td>
+              </tr>
+              <tr>
+                <td><strong>การแก้ไขแบบ</strong></td>
+                <td>ต้องตามแก้ทุกภาพฉายทีละหน้า</td>
+                <td>แก้ที่โมเดล 3D ภาพฉาย 2D ทุกมุมจะอัปเดตให้อัตโนมัติ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-right">
+          <div class="card" style="width: 100%; background: var(--bg-card); border-left: 4px solid var(--accent);">
+            <div class="card-title" style="color: var(--accent);"><span class="card-icon">💡</span>
+              หัวใจสำคัญของงานเมคคาทรอนิกส์</div>
+            <div class="card-text" style="font-size: 14px;">
+              งานเมคคาทรอนิกส์เป็นการรวมระบบเครื่องกล อิเล็กทรอนิกส์ และการควบคุมเข้าด้วยกัน หากเราออกแบบเป็น 3D:
+              <ul style="margin-top: 8px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                <li>จะสามารถสั่งพิมพ์ชิ้นงานด้วย <strong>3D Printer</strong> ได้โดยตรง (ไฟล์ <code>.STL</code>)</li>
+                <li>สามารถส่งต่อไปยังเครื่องจักร <strong>CNC Milling / Lathe</strong> ได้อย่างแม่นยำ</li>
+                <li>สามารถนำเข้าโปรแกรมจำลองการทำงานของหุ่นยนต์ (เช่น RobotStudio) ได้ทันที</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: UI & Unit Setting MMGS -->
+    <section class="slide" data-title="หน้าต่างโปรแกรม & การตั้งค่าหน่วย MMGS"
+      data-notes="สอนให้นักศึกษาสังเกตมุมขวาล่างของหน้าจอเสมอ ต้องเป็น MMGS (มิลลิเมตร กรัม วินาที) ก่อนลงมือสเก็ตช์ทุกครั้ง หากเป็น IPS (นิ้ว) ขนาดจะผิดไป 25.4 เท่า!">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Getting Started</div>
+          <h2 class="slide-title">หน้าต่างโปรแกรมและการตั้งค่าหน่วยวัด (MMGS)</h2>
+          <div class="slide-subtitle">กฎข้อแรกของช่างเขียนแบบ: กำหนดระบบหน่วยมาตรฐานให้ถูกต้องก่อนเริ่มสเก็ตช์</div>
+        </div>
+        <div class="slide-badge-category">การตั้งค่าสภาพแวดล้อม</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="list-steps">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>เปิดโปรแกรมและสร้างเอกสารใหม่ (New Document)</strong>
+                <p>กดปุ่ม <span class="kbd">Ctrl</span> + <span class="kbd">N</span> หรือคลิกไอคอนกระดาษสีขาว
+                  เลือกสร้างไฟล์ประเภท <strong>Part</strong> แล้วกด OK</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>ตรวจสอบและตั้งค่าหน่วยวัดที่มุมขวาล่าง (Units System)</strong>
+                <p>ดูแถบสถานะ (Status Bar) ด้านล่างขวาของหน้าต่างโปรแกรม ต้องแสดงค่าเป็น <strong>MMGS (millimeter, gram,
+                    second)</strong></p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <strong>ส่วนประกอบสำคัญบนหน้าต่างโปรแกรม</strong>
+                <p>
+                  • <strong>CommandManager:</strong> แถบเครื่องมือรวมคำสั่ง Sketch และ Features ด้านบน<br>
+                  • <strong>FeatureManager Design Tree:</strong> แผนภูมิต้นไม้ประวัติคำสั่งทางด้านซ้าย<br>
+                  • <strong>Graphics Area:</strong> พื้นที่ทำงาน 3 มิติสีเทากลางจอ<br>
+                  • <strong>Heads-Up View Toolbar:</strong> เครื่องมือปรับมุมมอง ซูม และการแสดงผล
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="img-box">
+            <img src="images/img_016.jpg" alt="SOLIDWORKS Interface and MMGS Units">
+            <div class="img-caption">หน้าต่างชิ้นส่วนใหม่ พร้อมปุ่มตั้งค่าหน่วย MMGS ที่มุมล่างขวา (กรอบสีแดง)</div>
+          </div>
+          <div
+            style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: var(--radius-sm); padding: 10px 14px; width: 100%; font-size: 13px; color: #fca5a5;">
+            ⚠️ <strong>ข้อควรระวัง:</strong> หากไม่ตั้งค่าหน่วยเป็น MMGS ชิ้นงานอาจถูกกำหนดเป็นนิ้ว (IPS)
+            ซึ่งทำให้ชิ้นงานจริงใหญ่กว่าแบบถึง 25.4 เท่า!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Mouse Controls & Shortcuts -->
+    <section class="slide" data-title="การควบคุมเมาส์และคีย์ลัด"
+      data-notes="เมาส์ 3 ปุ่มคืออาวุธคู่กายของช่างเขียนแบบ ต้องฝึกกดลูกกลิ้งค้างไว้เพื่อหมุนโมเดล และกด Spacebar เพื่อเปลี่ยนมุมมอง">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Productivity & Navigation</div>
+          <h2 class="slide-title">เทคนิคการควบคุมเมาส์ 3 ปุ่ม และคีย์ลัดพื้นฐาน</h2>
+          <div class="slide-subtitle">เพิ่มความเร็วและความแม่นยำในการขึ้นรูปโมเดลชิ้นส่วนเครื่องกล</div>
+        </div>
+        <div class="slide-badge-category">ทักษะการใช้งาน</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="grid-2col" style="gap: 14px;">
+            <div class="card" style="padding: 14px;">
+              <div class="card-title" style="font-size: 15px;"><span class="card-icon">🖱️</span> คลิกซ้าย (Left Click)
+              </div>
+              <div class="card-text" style="font-size: 13px;">
+                • เลือกวัตถุ, ขอบ (Edge), ผิวหน้า (Face)<br>
+                • ลากจากซ้ายไปขวา: เลือกเฉพาะสิ่งที่อยู่ในกรอบ<br>
+                • ลากจากขวาไปซ้าย: เลือกทุกอย่างที่เส้นกรอบพาดผ่าน
+              </div>
+            </div>
+            <div class="card-title card" style="padding: 14px; flex-direction: column; align-items: flex-start;">
+              <div class="card-title" style="font-size: 15px;"><span class="card-icon">🔄</span> ลูกกลิ้งเมาส์ (Scroll
+                Wheel)</div>
+              <div class="card-text" style="font-size: 13px;">
+                • <strong>หมุนขึ้น/ลง:</strong> ย่อ-ขยายภาพ (Zoom In / Out)<br>
+                • <strong>กดค้างแล้วขยับ:</strong> หมุนชิ้นงาน 3 มิติ (Rotate View)<br>
+                • <strong>ดับเบิลคลิกที่ลูกกลิ้ง:</strong> ซูมชิ้นงานให้เต็มหน้าจอ (Zoom to Fit)
+              </div>
+            </div>
+            <div class="card" style="padding: 14px;">
+              <div class="card-title" style="font-size: 15px;"><span class="card-icon">🔘</span> คลิกขวา (Right Click)
+              </div>
+              <div class="card-text" style="font-size: 13px;">
+                • เปิดเมนูคำสั่งย่อยบริบท (Context Menu)<br>
+                • <strong>Mouse Gestures:</strong> ลากเมาส์ขวาค้างเพื่อเรียกคีย์ลัดด่วน (วงล้อคำสั่ง 4 หรือ 8 ทิศทาง)
+              </div>
+            </div>
+            <div class="card" style="padding: 14px;">
+              <div class="card-title" style="font-size: 15px;"><span class="card-icon">⌨️</span> แป้นพิมพ์ลัดยอดนิยม
+              </div>
+              <div class="card-text" style="font-size: 13px;">
+                • <span class="kbd">Spacebar</span> : หน้าต่างเลือกมุมมอง (Orientation)<br>
+                • <span class="kbd">S</span> : เมนูคำสั่งลัดด่วน (Shortcut Bar)<br>
+                • <span class="kbd">Ctrl</span> + <span class="kbd">8</span> : มุมมองตั้งฉาก (Normal To)<br>
+                • <span class="kbd">Ctrl</span> + <span class="kbd">7</span> : มุมมองสามมิติ (Isometric)
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="img-box">
+            <img src="images/img_027.jpg" alt="Mouse Control and Shortcut Settings">
+            <div class="img-caption">แผนภาพการใช้งานปุ่มเมาส์ และหน้าต่างตั้งค่า Customize Keyboard Shortcuts</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Reference Planes & Origin -->
+    <section class="slide" data-title="ระนาบอ้างอิงและจุด Origin"
+      data-notes="สอนหลักการเลือก Plane ถ้าชิ้นงานวางนอนกับพื้นให้เริ่มที่ Top Plane ถ้าชิ้นงานตั้งขึ้นให้เริ่มที่ Front Plane และต้องเริ่มสเก็ตช์ที่จุด Origin เสมอ">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Spatial Fundamentals</div>
+          <h2 class="slide-title">ระนาบอ้างอิง 3 ด้าน (Planes) และจุดกำเนิด (Origin)</h2>
+          <div class="slide-subtitle">การวางตำแหน่งชิ้นงานในระบบพิกัดคาร์ทีเซียน 3 มิติ</div>
+        </div>
+        <div class="slide-badge-category">เรขาคณิตอ้างอิง</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="card card-accent">
+            <div class="card-title"><span class="card-icon">🌐</span> 3 ระนาบหลักมาตรฐาน (Default Planes)</div>
+            <div class="card-text">
+              <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
+                <li>
+                  <strong style="color: var(--primary);">1. Front Plane (ระนาบด้านหน้า - ระนาบ XY):</strong><br>
+                  มองเข้าหาชิ้นงานจากด้านหน้า เหมาะสำหรับชิ้นงานที่มีรูปทรงหลักมองเห็นได้ชัดจากด้านหน้า
+                </li>
+                <li>
+                  <strong style="color: var(--secondary);">2. Top Plane (ระนาบด้านบน - ระนาบ XZ):</strong><br>
+                  มองจากด้านบนลงมา เหมาะสำหรับชิ้นงานฐานรอง (Base Plate) หรืองานที่วางราบบนพื้น
+                </li>
+                <li>
+                  <strong style="color: var(--accent);">3. Right Plane (ระนาบด้านขวา - ระนาบ YZ):</strong><br>
+                  มองจากด้านข้างขวา เหมาะสำหรับชิ้นส่วนที่มีความสมมาตรด้านข้างหรือชิ้นงานโปรไฟล์ด้านข้าง
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="card" style="border-left: 4px solid var(--success);">
+            <div class="card-title" style="color: var(--success);"><span class="card-icon">🎯</span> จุดกำเนิด Origin
+              (0, 0, 0)</div>
+            <div class="card-text">
+              จุดตัดร่วมของทั้ง 3 ระนาบ คือจุดพิกัดเริ่มต้น <strong>(X:0, Y:0, Z:0)</strong><br>
+              <strong>กฎทองของการเขียนแบบ:</strong> ชิ้นส่วนแรกของโมเดลต้องถูกผูกมัดขนาดหรือตำแหน่งติดกับจุด Origin เสมอ
+              เพื่อป้องกันไม่ให้ชิ้นงานลอยเคว้งและควบคุมตำแหน่งไม่ได้
+            </div>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="card" style="width: 100%; text-align: center; padding: 24px; background: var(--bg-card);">
+            <div style="font-size: 64px; margin-bottom: 12px;">🧭</div>
+            <div
+              style="font-family: var(--font-heading); font-size: 20px; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">
+              หลักการเลือกระนาบเริ่มต้น
+            </div>
+            <div style="font-size: 14px; color: var(--text-muted); line-height: 1.6; text-align: left;">
+              1. สังเกตว่าชิ้นส่วนนั้นวางในทิศทางใดในชุดประกอบจริง<br>
+              2. เลือกสเก็ตช์บนระนาบที่แสดง<strong>หน้าตัดที่ซับซ้อนที่สุด</strong> เพื่อให้ขึ้นรูป 3D
+              ได้ในคำสั่งเดียว<br>
+              3. วางจุดศูนย์กลางหรือจุดสมมาตรไว้ที่จุด Origin เสมอ
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 2D Sketch Tools -->
+    <section class="slide" data-title="ชุดคำสั่งสเก็ตช์ 2D พื้นฐาน"
+      data-notes="สเก็ตช์ 2D คือรากฐานของโมเดล 3D ทุกชิ้น ต้องปิดรูป (Closed Contour) เสมอจึงจะสามารถ Extrude ได้">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">2D Sketching Entities</div>
+          <h2 class="slide-title">คำสั่งพื้นฐานในการวาดแบบร่าง 2 มิติ (2D Sketch)</h2>
+          <div class="slide-subtitle">เครื่องมือสร้างเส้นโครงร่างเรขาคณิต (Profile) ก่อนนำไปขึ้นรูปชิ้นงานจริง</div>
+        </div>
+        <div class="slide-badge-category">คำสั่งสเก็ตช์</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <table class="tech-table">
+            <thead>
+              <tr>
+                <th style="width: 25%;">เครื่องมือ</th>
+                <th style="width: 25%;">ชื่อคำสั่ง</th>
+                <th style="width: 50%;">หน้าที่และการใช้งานในงานช่าง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Line</strong></td>
+                <td>เส้นตรง</td>
+                <td>วาดเส้นตรงต่อเนื่อง คลิกจุดเริ่มต้นและจุดสิ้นสุด</td>
+              </tr>
+              <tr>
+                <td><strong>Centerline</strong></td>
+                <td>เส้นศูนย์กลาง / เส้นร่าง</td>
+                <td>เส้นประอ้างอิง สำหรับเป็นแกนหมุนหรือสร้างความสมมาตร (ไม่มีผลต่อเนื้อ 3D)</td>
+              </tr>
+              <tr>
+                <td><strong>Circle</strong></td>
+                <td>วงกลม</td>
+                <td>คลิกจุดศูนย์กลาง แล้วลากรัศมี (ใช้วาดรูเจาะ เพลา บูช)</td>
+              </tr>
+              <tr>
+                <td><strong>Center Rectangle</strong></td>
+                <td>สี่เหลี่ยมจากจุดกึ่งกลาง</td>
+                <td>คลิกจุดศูนย์กลางแล้วลากออก สะดวกมากเมื่อวาดบนจุด Origin</td>
+              </tr>
+              <tr>
+                <td><strong>Tangent Arc</strong></td>
+                <td>ส่วนโค้งสัมผัส</td>
+                <td>สร้างส่วนโค้งที่เชื่อมต่อกับเส้นตรงเดิมอย่างเรียบเนียน ไร้รอยคม</td>
+              </tr>
+              <tr>
+                <td><strong>Trim Entities</strong></td>
+                <td>การตัดแต่งเส้น</td>
+                <td>ลากเมาส์ตัดเส้นส่วนเกินที่ไม่ต้องการออก (Power Trim)</td>
+              </tr>
+              <tr>
+                <td><strong>Offset Entities</strong></td>
+                <td>สร้างเส้นขนาน</td>
+                <td>คัดลอกเส้นเดิมให้ขนานออกไปตามระยะความหนาที่ระบุ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-right">
+          <div class="img-box">
+            <img src="images/img_019.jpg" alt="Sketch Toolbar">
+            <div class="img-caption">แถบเครื่องมือ Sketch Entities ในโปรแกรม SOLIDWORKS</div>
+          </div>
+          <div class="card" style="width: 100%; border-left: 4px solid var(--primary);">
+            <div style="font-weight: 600; color: var(--primary); font-family: var(--font-heading); margin-bottom: 4px;">
+              กฎสำคัญของเส้นสเก็ตช์ 2D:</div>
+            <div style="font-size: 13px; color: var(--text-muted);">
+              เส้นรอบรูปที่จะนำไปดึงเนื้อ 3D (Solid) ต้องเป็น <strong>Closed Contour (วงปิดที่สมบูรณ์)</strong>
+              ไม่มีเส้นขาด หรือเส้นที่ตัดทับซ้อนกันผิดตำแหน่ง
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Smart Dimension & Status -->
+    <section class="slide" data-title="การกำหนดขนาดอัจฉริยะ & สถานะเส้น"
+      data-notes="ท่องจำให้ขึ้นใจ: เส้นสีน้ำเงิน = ยังขยับได้ (ห้ามปล่อยผ่าน), เส้นสีดำ = สมบูรณ์แบบ (Fully Defined), เส้นสีแดง = ขนาดชนกัน ต้องลบออก 1 ตัว">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Constraint Management</div>
+          <h2 class="slide-title">การกำหนดขนาดอัจฉริยะ (Smart Dimension) และสถานะของเส้น</h2>
+          <div class="slide-subtitle">การควบคุมขนาดและตำแหน่งเพื่อให้แบบร่างมีความแม่นยำทางวิศวกรรม</div>
+        </div>
+        <div class="slide-badge-category">ความแม่นยำ</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="card card-accent">
+            <div class="card-title"><span class="card-icon">📏</span> Smart Dimension ทำงานอย่างไร?</div>
+            <div class="card-text">
+              คำสั่ง <strong>Smart Dimension</strong> เป็นเครื่องมือสารพัดประโยชน์ที่รู้ชนิดของวัตถุโดยอัตโนมัติ:
+              <ul style="margin-top: 8px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                <li>คลิกเส้นตรง 1 เส้น ➔ บอกความยาว</li>
+                <li>คลิกเส้นตรง 2 เส้นที่ไม่ขนานกัน ➔ บอกมุมองศา (Angle)</li>
+                <li>คลิกเส้นตรง 2 เส้นที่ขนานกัน ➔ บอกระยะห่างระหว่างเส้น</li>
+                <li>คลิกวงกลม ➔ บอกเส้นผ่านศูนย์กลาง (Ø Diameter)</li>
+                <li>คลิกส่วนโค้ง ➔ บอกรัศมี (R Radius)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="card-icon">🎨</span> 3 สถานะสีของเส้นสเก็ตช์ (หัวใจของช่าง ปวช.)</div>
+            <div class="card-text" style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span class="tag-pill pill-blue" style="min-width: 110px; text-align: center;">🟦 สีน้ำเงิน</span>
+                <div><strong>Under Defined:</strong> ขนาดยังไม่ครบ เส้นยังสามารถถูกคลิกลากขยับได้
+                  <em>(ต้องกำหนดขนาดเพิ่ม)</em>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span class="tag-pill"
+                  style="min-width: 110px; text-align: center; background: #334155; color: #f8fafc; border: 1px solid #64748b;">⬛
+                  สีดำ</span>
+                <div><strong>Fully Defined:</strong> ขนาดและตำแหน่งถูกล็อกสมบูรณ์
+                  <strong>(เป้าหมายสูงสุดที่ช่างต้องทำให้เป็นสีดำ!)</strong>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span class="tag-pill pill-red" style="min-width: 110px; text-align: center;">🟥 สีแดง / เหลือง</span>
+                <div><strong>Over Defined:</strong> กำหนดขนาดซ้ำซ้อนหรือขัดแย้งกับหลักคณิตศาสตร์
+                  <em>(ต้องลบขนาดส่วนเกินออก)</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="card" style="width: 100%; border: 2px dashed var(--primary); padding: 20px; text-align: center;">
+            <div style="font-size: 40px; margin-bottom: 8px;">🎯</div>
+            <div
+              style="font-family: var(--font-heading); font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">
+              สูตรเช็กสเก็ตช์ 100%
+            </div>
+            <div style="font-size: 14px; color: var(--text-muted); text-align: left; line-height: 1.6;">
+              ก่อนออกจากหน้าต่าง Sketch ให้มองที่แถบด้านล่างขวา ต้องมีข้อความว่า:
+              <div
+                style="background: rgba(16, 185, 129, 0.15); color: #34d399; font-family: var(--font-mono); font-weight: bold; text-align: center; padding: 8px; border-radius: 6px; margin: 10px 0; border: 1px solid #10b981;">
+                Fully Defined
+              </div>
+              หากยังขึ้นว่า <em>Under Defined</em> ชิ้นงานจะเสี่ยงต่อการผิดรูปเมื่อถูกนำไปประกอบในไฟล์ Assembly!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: Geometric Relations -->
+    <section class="slide" data-title="การกำหนดความสัมพันธ์เรขาคณิต"
+      data-notes="บางครั้งเราไม่ต้องบอกขนาดเป็นตัวเลข แต่บอกด้วยความสัมพันธ์ เช่น บังคับให้วงกลม 2 วงเท่ากัน หรือบังคับให้เส้นตั้งฉากกัน">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Parametric Constraints</div>
+          <h2 class="slide-title">การกำหนดความสัมพันธ์เรขาคณิต (Geometric Relations)</h2>
+          <div class="slide-subtitle">การผูกมัดคุณสมบัติของเส้นโดยไม่ต้องระบุขนาดตัวเลขซ้ำซ้อน</div>
+        </div>
+        <div class="slide-badge-category">ความสัมพันธ์เรขาคณิต</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2col">
+          <div class="card">
+            <div class="card-title"><span class="card-icon">🔗</span> ความสัมพันธ์ยอดนิยมในงานช่าง</div>
+            <div class="card-text">
+              <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
+                <li><strong>Horizontal (แนวนอน):</strong> บังคับให้เส้นตรงขนานกับแกน X เสมอ</li>
+                <li><strong>Vertical (แนวตั้ง):</strong> บังคับให้เส้นตรงขนานกับแกน Y เสมอ</li>
+                <li><strong>Coincident (ร่วมจุด):</strong> บังคับให้จุดปลายเส้น 2 จุดมาบรรจบกัน หรือจุดอยู่บนเส้น</li>
+                <li><strong>Midpoint (กึ่งกลาง):</strong> บังคับให้จุดไปเกาะที่กึ่งกลางของเส้นตรงพอดี</li>
+                <li><strong>Perpendicular (ตั้งฉาก):</strong> บังคับให้เส้นตรง 2 เส้นทำมุม 90° ต่อกัน</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="card-icon">⭕</span> ความสัมพันธ์สำหรับงานทรงกลมและส่วนโค้ง</div>
+            <div class="card-text">
+              <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
+                <li><strong>Concentric (ร่วมศูนย์กลาง):</strong> บังคับให้วงกลมหรือส่วนโค้งมีจุดศูนย์กลางเดียวกัน (เช่น
+                  รูเจาะกลางเพลา)</li>
+                <li><strong>Tangent (สัมผัส):</strong> บังคับให้เส้นตรงสัมผัสกับส่วนโค้งอย่างราบเรียบ ไร้รอยต่อคม</li>
+                <li><strong>Equal (เท่ากัน):</strong> บังคับให้เส้นตรงยาวเท่ากัน หรือวงกลมมีขนาดเส้นผ่านศูนย์กลางเท่ากัน
+                </li>
+                <li><strong>Coradial:</strong> บังคับให้ส่วนโค้ง 2 เส้นมีทั้งรัศมีและจุดศูนย์กลางซ้อนทับกัน</li>
+                <li><strong>Parallel (ขนาน):</strong> บังคับให้เส้นตรง 2 เส้นขนานกันตลอดแนว</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 3D Feature: Extrude Boss/Base -->
+    <section class="slide" data-title="การขึ้นรูป 3D: Extrude Boss/Base"
+      data-notes="Extrude Boss/Base คือคำสั่งสร้างเนื้อ 3D ที่ใช้บ่อยที่สุด ดึงแผ่นสเก็ตช์ 2D ยืดขึ้นมาเป็นก้อนเนื้อ 3 มิติ">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">3D Solid Modeling</div>
+          <h2 class="slide-title">การเพิ่มเนื้อชิ้นงาน 3 มิติ (Extrude Boss/Base)</h2>
+          <div class="slide-subtitle">การดึงยืดหน้าตัด 2D Sketch ตามแนวแกนตั้งฉากให้เกิดเป็นปริมาตรชิ้นงานจริง</div>
+        </div>
+        <div class="slide-badge-category">คำสั่ง 3D พื้นฐาน</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="card card-accent">
+            <div class="card-title"><span class="card-icon">📦</span> ขั้นตอนการทำ Extrude Boss/Base</div>
+            <div class="card-text">
+              <ol style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+                <li>วาด 2D Sketch วงปิดบนระนาบที่ต้องการ และกำหนดขนาดให้ Fully Defined</li>
+                <li>คลิกแท็บ <strong>Features</strong> บน CommandManager แล้วเลือก <strong>Extruded Boss/Base</strong>
+                </li>
+                <li>กำหนดเงื่อนไขทิศทาง (Direction 1) และความหนาของชิ้นงาน (Depth เช่น 12 mm)</li>
+                <li>คลิกเครื่องหมายถูกสีเขียว (✓) เพื่อเสร็จสิ้นคำสั่ง</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="card-icon">⚙️</span> เงื่อนไขการดึงยืด (End Conditions) ที่ต้องรู้
+            </div>
+            <div class="card-text">
+              <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                <li><strong>Blind:</strong> ยืดเนื้อชิ้นงานออกไปตามระยะความลึกที่กำหนดตัวเลขเอง</li>
+                <li><strong>Mid Plane:</strong> ยืดเนื้อออกทั้ง 2 ทิศทางอย่างสมมาตรจากระนาบสเก็ตช์
+                  <em>(แนะนำอย่างยิ่งสำหรับชิ้นงานที่ต้องการรักษาความสมมาตร)</em>
+                </li>
+                <li><strong>Up to Next:</strong> ยืดไปชนกับผิวหน้าของชิ้นงานชิ้นถัดไปพอดี</li>
+                <li><strong>Through All:</strong> ดึงทะลุผ่านทุกชิ้นส่วน</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="card"
+            style="width: 100%; background: #fffbeb; border: 1px solid var(--border-accent); padding: 16px; text-align: center;">
+            <div style="font-family: var(--font-heading); color: var(--primary); font-size: 16px; margin-bottom: 8px;">
+              ตัวอย่างการใช้ Mid Plane</div>
+            <div style="font-size: 13px; color: var(--text-muted); text-align: left; line-height: 1.5;">
+              ถ้าชิ้นงานหนา 74 mm แล้วเลือก <strong>Mid Plane</strong> โปรแกรมจะดึงเนื้อออกด้านหน้า 37 mm และด้านหลัง 37
+              mm ทำให้ระนาบ Front Plane ยังคงอยู่ตรงกึ่งกลางชิ้นงานพอดี ซึ่งช่วยให้ใช้คำสั่ง Mirror ได้ง่ายในภายหลัง!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: 3D Feature: Extruded Cut & Holes -->
+    <section class="slide" data-title="การเจาะรูและตัดเนื้อ: Extruded Cut"
+      data-notes="มีสร้างเนื้อก็ต้องมีตัดเนื้อ Extruded Cut ทำงานเหมือน Extrude Boss แต่สลับเป็นการลบเนื้อออก">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Subtractive Manufacturing</div>
+          <h2 class="slide-title">การตัดและเจาะรูชิ้นงาน (Extruded Cut & Hole Wizard)</h2>
+          <div class="slide-subtitle">การจำลองงานกัด เซาะร่อง และเจาะรูเพื่อการประกอบทางกลไก</div>
+        </div>
+        <div class="slide-badge-category">การตัดเนื้อชิ้นงาน</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="card card-accent" style="border-left-color: var(--danger);">
+            <div class="card-title"><span class="card-icon">✂️</span> คำสั่ง Extruded Cut (ตัดเนื้อออก)</div>
+            <div class="card-text">
+              ใช้สำหรับตัดเฉือนเนื้อวัตถุ 3 มิติออกตามรูปทรง 2D Sketch เช่น การเจาะรูทะลุ, การเซาะร่องลิ่ม, หรือบากมุม
+              <ul style="margin-top: 8px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                <li><strong>ขั้นตอน:</strong> คลิกเลือกผิวหน้าชิ้นงาน (Face) ➔ กด Sketch ➔ วาดรูปร่างที่ต้องการตัด ➔
+                  ไปที่ Features คลิก <strong>Extruded Cut</strong></li>
+                <li><strong>เงื่อนไข Through All:</strong> ตัดทะลุชิ้นงานตลอดแนว
+                  ไม่ว่าจะปรับความหนาของชิ้นงานเพิ่มขึ้นเท่าใดก็ตาม</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="card-icon">🔩</span> คำสั่ง Hole Wizard (รูเจาะมาตรฐานวิศวกรรม)</div>
+            <div class="card-text">
+              สร้างรูเจาะมาตรฐานสากล (ISO, DIN, ANSI) ได้ในคลิกเดียว:
+              <ul style="margin-top: 8px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                <li><strong>Counterbore:</strong> รูเจาะผายปากกระบอก สำหรับฝังหัวน็อตหกเหลี่ยม (Socket Head)</li>
+                <li><strong>Countersink:</strong> รูเจาะผายปากเตเปอร์เตเปอร์ สำหรับน็อตหัวจมเรียบกับผิว</li>
+                <li><strong>Tapped Hole:</strong> รูทำเกลียวใน พร้อมระบุขนาดเกลียวมาตรฐาน (เช่น M6, M10, M12)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="card" style="width: 100%; border-left: 4px solid var(--accent);">
+            <div style="font-weight: 600; color: var(--accent); font-family: var(--font-heading); margin-bottom: 6px;">
+              💡 Pro-Tip สำหรับช่างเขียนแบบ:</div>
+            <div style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
+              หากเป็นรูเจาะทะลุสำหรับสอดเพลาหรือผ่านน็อตธรรมดา ให้เลือกเงื่อนไขเป็น <strong>Through All</strong> เสมอ
+              อย่าใส่ตัวเลขความลึกพอดีเป๊ะ เพราะหากวันข้างหน้ามีการแก้ไขความหนาของฐาน
+              รูเจาะก็ยังคงทะลุอยู่เสมอโดยอัตโนมัติ!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: 3D Feature: Revolved Boss/Base -->
+    <section class="slide" data-title="การขึ้นรูปทรงกระบอก: Revolved Boss/Base"
+      data-notes="ถ้าชิ้นงานกลมสมมาตรรอบแกน เช่น เพลา ลูกกลิ้ง พูลเลย์ ห้ามเสียเวลา Extrude ทีละขั้น ให้วาดครึ่งซีกแล้ว Revolve 360 องศาในครั้งเดียว">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Rotational Geometry</div>
+          <h2 class="slide-title">การขึ้นรูปชิ้นงานทรงกระบอก (Revolved Boss/Base)</h2>
+          <div class="slide-subtitle">เทคนิคสร้างชิ้นส่วนงานกลึง เพลา บูช และลูกล้อในขั้นตอนเดียว</div>
+        </div>
+        <div class="slide-badge-category">การหมุนรอบแกน</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="card card-accent" style="border-left-color: var(--secondary);">
+            <div class="card-title"><span class="card-icon">🔄</span> หลักการของ Revolved Boss/Base</div>
+            <div class="card-text">
+              แทนที่จะสร้างวงกลมแล้วดึงยืดซ้อนกันหลายๆ ชั้น การใช้คำสั่ง <strong>Revolve</strong> จะทำโดย:
+              <ol style="margin-top: 8px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+                <li>วาดเส้น <strong>Centerline</strong> เพื่อเป็นแกนกลางของการหมุน (Axis of Revolution)</li>
+                <li>วาดรูปทรง <strong>หน้าตัดเพียงครึ่งซีกเดียว</strong> (Half Profile) ของชิ้นงาน</li>
+                <li>สั่งหมุน <strong>360 องศา</strong> รอบแกน Centerline เกิดเป็นชิ้นงานทรงกระบอกสมบูรณ์</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="card-icon">⚡</span> ประโยชน์ในงานเมคคาทรอนิกส์</div>
+            <div class="card-text">
+              เหมาะอย่างยิ่งสำหรับชิ้นส่วนที่มีความสมมาตรรอบแกนหมุน:
+              <ul style="margin-top: 6px; padding-left: 20px; display: flex; flex-direction: column; gap: 4px;">
+                <li><strong>เพลาขับ (Spindle Shaft):</strong> ที่มีหลายระดับขนาดและบ่ารับแบริ่ง</li>
+                <li><strong>ลูกล้อเครื่องกล (Roller):</strong> ที่มีร่องเซาะด้านในและรูสวมเพลา</li>
+                <li><strong>พูลเลย์สายพาน (Timing Pulley) & บูชทองเหลือง (Bush)</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="card" style="width: 100%; padding: 20px; text-align: center; background: var(--bg-card);">
+            <div
+              style="font-family: var(--font-heading); font-size: 16px; font-weight: 600; color: var(--primary); margin-bottom: 8px;">
+              เปรียบเทียบ Extrude vs Revolve</div>
+            <table class="tech-table" style="font-size: 13px;">
+              <thead>
+                <tr>
+                  <th>วิธี</th>
+                  <th>ขั้นตอนคำสั่ง</th>
+                  <th>ผลลัพธ์</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Extrude ทีละขั้น</td>
+                  <td>ต้องทำ 4-5 Features ซ้อนกัน</td>
+                  <td>เสียเวลา ไฟล์ใหญ่ แก้ยาก</td>
+                </tr>
+                <tr>
+                  <td style="color: var(--primary); font-weight: bold;">Revolve ครั้งเดียว</td>
+                  <td style="color: var(--primary); font-weight: bold;">ทำเพียง 1 Feature เท่านั้น!</td>
+                  <td style="color: var(--primary); font-weight: bold;">รวดเร็ว แก้ขนาดได้ในจุดเดียว</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: Fillet, Chamfer & Rib -->
+    <section class="slide" data-title="คำสั่งตกแต่ง: Fillet, Chamfer & Rib"
+      data-notes="Fillet ลบมุมโค้งช่วยลดแรงเค้น Chamfer ปาดมุมเอียงช่วยให้นำร่องสวมเพลาง่าย และ Rib สร้างครีบเสริมแรงให้ชิ้นงานรับโหลดได้สูงขึ้น">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Detailing & Reinforcement</div>
+          <h2 class="slide-title">คำสั่งตกแต่งและเสริมความแข็งแรง (Fillet, Chamfer, Rib)</h2>
+          <div class="slide-subtitle">เพิ่มความปลอดภัย ลดความเค้นตกค้าง และเสริมความแข็งแรงของโครงสร้าง</div>
+        </div>
+        <div class="slide-badge-category">คำสั่งเสริม</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3col">
+          <div class="card" style="border-top: 4px solid var(--primary);">
+            <div class="card-title"><span class="card-icon">⌒</span> 1. คำสั่ง Fillet (ลบมุมโค้ง)</div>
+            <div class="card-text" style="font-size: 14px;">
+              <p>เปลี่ยนขอบคมเหลี่ยมของชิ้นงานให้เป็น <strong>ผิวโค้งมนตามรัศมี (R)</strong> ที่กำหนด</p>
+              <p style="margin-top: 8px;"><strong>ประโยชน์เชิงวิศวกรรม:</strong></p>
+              <ul style="padding-left: 18px; margin-top: 4px; display: flex; flex-direction: column; gap: 4px;">
+                <li>ลดการกระจุกตัวของแรงเค้น (Stress Concentration) ป้องกันการแตกร้าว</li>
+                <li>ปลอดภัยต่อผู้ปฏิบัติงาน ไม่บาดมือขณะหยิบจับ</li>
+                <li>ช่วยให้งานหล่อโลหะหรือฉีดพลาสติกไหลตัวได้ดี</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--accent);">
+            <div class="card-title"><span class="card-icon">◺</span> 2. คำสั่ง Chamfer (ปาดมุมเอียง)</div>
+            <div class="card-text" style="font-size: 14px;">
+              <p>ปาดขอบมุมชิ้นงานให้เป็น <strong>แนวเอียงตามระยะและมุมองศา</strong> เช่น <code>2 x 45°</code></p>
+              <p style="margin-top: 8px;"><strong>ประโยชน์เชิงวิศวกรรม:</strong></p>
+              <ul style="padding-left: 18px; margin-top: 4px; display: flex; flex-direction: column; gap: 4px;">
+                <li>ทำหน้าที่เป็นรอยบากนำร่อง (Lead-in Chamfer) สำหรับสวมเพลาเข้ากับรูหรือบูชได้ราบรื่น</li>
+                <li>ลบคมขอบเกลียวป้องกันเกลียวล้มขณะขันน็อต</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--success);">
+            <div class="card-title"><span class="card-icon">📐</span> 3. คำสั่ง Rib (ครีบเสริมแรง)</div>
+            <div class="card-text" style="font-size: 14px;">
+              <p>สร้าง <strong>ครีบค้ำยันหรือปีกเสริมความแข็งแรง</strong> จากเส้นสเก็ตช์ 2D เพียงเส้นเดียว</p>
+              <p style="margin-top: 8px;"><strong>ประโยชน์เชิงวิศวกรรม:</strong></p>
+              <ul style="padding-left: 18px; margin-top: 4px; display: flex; flex-direction: column; gap: 4px;">
+                <li>ป้องกันการแอ่นตัวหรือโก่งตัวของขาตั้งหรือฐานเครื่องกล</li>
+                <li>ประหยัดเนื้อวัสดุและลดน้ำหนักชิ้นงานโดยยังคงความแข็งแรงสูงสุด</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: Assembly Modeling & Mates -->
+    <section class="slide" data-title="การประกอบชิ้นส่วน (Assembly) & Mate"
+      data-notes="คำสั่ง Mate คือการใส่กุญแจมือทางกลไก ชิ้นแรกที่วางจะเป็น Fixed (ขยับไม่ได้) เปรียบเหมือนโครงสร้างเครื่อง แล้วนำชิ้นอื่นมาประกอบเทียบ">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Assembly & Mechanical Constraints</div>
+          <h2 class="slide-title">การประกอบชิ้นส่วน (Assembly Modeling) และคำสั่ง Mate</h2>
+          <div class="slide-subtitle">การนำชิ้นส่วนเดี่ยว (Part) หลายชิ้นมาประกอบรวมกันเป็นชุดกลไกการทำงาน</div>
+        </div>
+        <div class="slide-badge-category">การประกอบชิ้นส่วน</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="card card-accent">
+            <div class="card-title"><span class="card-icon">🧲</span> การทำงานของคำสั่ง Mate (เงื่อนไขการประกอบ)</div>
+            <div class="card-text">
+              คำสั่ง <strong>Mate</strong> คือการจำกัดระดับความอิสระ (Degrees of Freedom) ของชิ้นส่วน:
+              <ul style="margin-top: 8px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                <li><strong>Coincident Mate:</strong> ให้ผิวหน้า 2 ผิวประกบแนบสนิทกัน หรือจุดชนเส้น</li>
+                <li><strong>Concentric Mate:</strong> สวมเพลากับรูเจาะให้มีแกนศูนย์กลางร่วมกัน
+                  <em>(ชิ้นงานยังสามารถหมุนและเลื่อนตามแนวแกนได้)</em>
+                </li>
+                <li><strong>Parallel / Perpendicular Mate:</strong> ล็อกผิวหน้าให้ขนานกันหรือตั้งฉากกัน</li>
+                <li><strong>Distance Mate:</strong> กำหนดระยะห่างคงที่ระหว่าง 2 ชิ้นส่วน</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="card-icon">📌</span> กฎเหล็กของชิ้นแรก: ชิ้นส่วนตรึงแน่น (Fixed
+              Component)</div>
+            <div class="card-text">
+              ชิ้นแรกที่ถูกนำเข้ามาใน Assembly จะถูกล็อกตำแหน่งแน่นทันที (แสดงสัญลักษณ์ <code>(f)</code> ด้านหน้าชื่อ)
+              ชิ้นนี้จะเปรียบเสมือนฐานรากของเครื่องจักร เพื่อให้ชิ้นอื่นๆ สามารถนำมาประกอบอ้างอิงตำแหน่งได้อย่างมั่นคง
+            </div>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="img-box">
+            <img src="images/img_017.jpg" alt="SolidWorks Assembly Environment">
+            <div class="img-caption">หน้าต่าง Assembly และการเลือกชิ้นส่วนเข้ามาประกอบด้วย Insert Components</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: Exploded View & Interference Detection -->
+    <section class="slide" data-title="ภาพระเบิดและการตรวจการชน"
+      data-notes="Interference Detection คือความมหัศจรรย์ของ 3D CAD ช่วยตรวจเช็กว่ารูเจาะกับเพลาซ้อนทับกันไหม ก่อนที่โรงงานจะกลึงชิ้นงานจริงแล้วประกอบไม่เข้า">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Quality & Verification</div>
+          <h2 class="slide-title">ภาพระเบิดชิ้นส่วน (Exploded View) และการตรวจสอบการชน (Interference)</h2>
+          <div class="slide-subtitle">เครื่องมือสร้างคู่มือซ่อมบำรุงและตรวจสอบความถูกต้องก่อนกระบวนการผลิตจริง</div>
+        </div>
+        <div class="slide-badge-category">การตรวจสอบคุณภาพ</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="card card-accent" style="border-left-color: var(--accent);">
+            <div class="card-title"><span class="card-icon">💥</span> 1. การสร้างภาพระเบิด (Exploded View)</div>
+            <div class="card-text">
+              • การดึงชิ้นส่วนแยกออกจากกันตามแกนพิกัด X, Y, Z เพื่อแสดงลำดับและทิศทางในการถอด-ประกอบ<br>
+              • สามารถสั่ง <strong>Animate Collapse / Explode</strong>
+              บันทึกเป็นวิดีโอจำลองขั้นตอนการประกอบสำหรับใช้ฝึกอบรมช่างในสายการผลิต
+            </div>
+          </div>
+
+          <div class="card card-accent" style="border-left-color: var(--danger);">
+            <div class="card-title"><span class="card-icon">🚨</span> 2. การตรวจสอบการชนกัน (Interference Detection)
+            </div>
+            <div class="card-text">
+              • ฟังก์ชันตรวจจับปริมาตรเนื้อชิ้นงานที่ซ้อนทับกัน (Clash / Interference)<br>
+              • หากขนาดรูเจาะเล็กกว่าเพลา หรือสลักเกลียวยาวเกินไปจนชนชิ้นส่วนด้านใน โปรแกรมจะไฮไลต์
+              <strong>สีแดงเตือนทันที</strong><br>
+              • ช่วยประหยัดงบประมาณและเวลา ป้องกันความสูญเสียจากการผลิตงานเสีย (Zero Scrap)
+            </div>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="img-box">
+            <img src="images/img_030.jpg" alt="Exploded View of Roller Bracket">
+            <div class="img-caption">ภาพระเบิด (Exploded View) ของชุดรองรับลูกล้อ (Roller Bracket)
+              แสดงการกระจายชิ้นส่วนตามแกน</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: 2D Engineering Drawing -->
+    <section class="slide" data-title="การสร้างแบบสั่งงานสำหรับผลิต (2D Drawing)"
+      data-notes="แบบสั่งงาน 2D คือเอกสารสัญญาทางวิศวกรรม ต้องบอกขนาดให้ครบถ้วน ช่างกลึงช่างมิลลิ่งจะผลิตงานตามกระดาษแผ่นนี้">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Production Documentation</div>
+          <h2 class="slide-title">การสร้างแบบสั่งงาน 2 มิติสำหรับฝ่ายผลิต (2D Drawing)</h2>
+          <div class="slide-subtitle">การถ่ายทอดแบบจำลอง 3 มิติลงบนกระดาษเขียนแบบมาตรฐานสากล</div>
+        </div>
+        <div class="slide-badge-category">แบบสั่งงาน</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="list-steps">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>เลือกขนาดกระดาษและกรอบแบบ (Sheet Format)</strong>
+                <p>เลือกขนาดมาตรฐาน เช่น A4 (แนวนอน) หรือ A3 และแก้ไขรายละเอียดตาราง Title Block (ชื่อชิ้นงาน,
+                  ผู้เขียนแบบ, สเกล, วันที่)</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>ดึงภาพฉายมาตรฐานด้วย View Palette</strong>
+                <p>ลากภาพฉายด้านหน้า (Front), ด้านบน (Top), ด้านข้าง (Right) และภาพสามมิติ (Isometric) มาวางบนหน้ากระดาษ
+                </p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <strong>สร้างภาพตัดแสดงรายละเอียดภายใน (Section View)</strong>
+                <p>ลากเส้นตัด Cutting Line ผ่ากลางชิ้นงานเพื่อแสดงรูเจาะ บ่ารอง และช่องว่างภายในที่มองไม่เห็นจากภายนอก
+                </p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <strong>สร้างบอลลูนชี้ชิ้นงานและตารางรายการวัสดุ (Balloon & BOM)</strong>
+                <p>แทรกตาราง <em>Bill of Materials</em> เพื่อแจกแจงรายการชิ้นส่วน จำนวน และชนิดวัสดุ
+                  พร้อมใส่ลูกโป่งตัวเลขชี้ระบุ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="img-box">
+            <img src="images/img_018.jpg" alt="SolidWorks Drawing View and BOM">
+            <div class="img-caption">การสร้างแบบสั่งงาน 2D พร้อมภาพตัด Section View, ตาราง BOM และ Balloon กำกับชิ้นส่วน
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: Case Study: Roller Bracket Project -->
+    <section class="slide" data-title="กรณีศึกษาใบงานจริง: ชุด Roller Bracket"
+      data-notes="โครงการนี้คืองานจริงที่นักศึกษาทุกคนต้องลงมือปฏิบัติในห้องปฏิบัติการ เริ่มจากเขียน Base -> Bracket -> Spindle -> Bush -> Roller แล้วนำมาประกอบกัน">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Practical Workshop Project</div>
+          <h2 class="slide-title">กรณีศึกษาใบงานจริง: ชุดรองรับลูกล้อเครื่องกล (Roller Bracket)</h2>
+          <div class="slide-subtitle">การฝึกปฏิบัติตามแบบงานจริงจากหลักสูตร MARA เมคคาทรอนิกส์และหุ่นยนต์</div>
+        </div>
+        <div class="slide-badge-category">ใบงานฝึกปฏิบัติ</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="card card-accent">
+            <div class="card-title"><span class="card-icon">📋</span> วิเคราะห์รายการชิ้นส่วนในตารางวัสดุ (BOM)</div>
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th>ลำดับ</th>
+                  <th>ชื่อชิ้นงาน (Part Name)</th>
+                  <th>จำนวน</th>
+                  <th>คำสั่งหลักที่ใช้ขึ้นรูป 3D</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><strong>BASE (ฐานรอง)</strong></td>
+                  <td>1 ชิ้น</td>
+                  <td>Extrude Boss, Extrude Cut, Chamfer, Fillet</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><strong>BRACKET (ขายึด)</strong></td>
+                  <td>2 ชิ้น</td>
+                  <td>Extrude Boss, Rib, Fillet, Hole Wizard</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><strong>SPINDLE (เพลา)</strong></td>
+                  <td>1 ชิ้น</td>
+                  <td>Revolve Boss หรือ Extrude ซ้อนขั้น, Chamfer</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td><strong>BUSH (บูชรองลื่น)</strong></td>
+                  <td>2 ชิ้น</td>
+                  <td>Revolve Boss หรือ Extrude + Cut เจาะรู</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td><strong>ROLLER (ลูกล้อ)</strong></td>
+                  <td>1 ชิ้น</td>
+                  <td>Revolve Boss 360°, Extrude Cut, Fillet R6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="img-box">
+            <img src="images/img_031.jpg" alt="Detail Drawing of Roller Bracket Components">
+            <div class="img-caption">แบบสั่งงาน 2D แสดงขนาดและพิกัดของชิ้นส่วนทั้ง 5 ชิ้น (คลิกเพื่อดูภาพขยาย)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 20: Reverse Engineering -->
+    <section class="slide" data-title="วิศวกรรมย้อนรอย (Reverse Engineering)"
+      data-notes="วิศวกรรมย้อนรอยไม่ได้แปลว่าก๊อปปี้ แต่เป็นการศึกษาทำความเข้าใจเทคโนโลยี ถอดบทเรียนเพื่อนำมาต่อยอดและพัฒนาเครื่องจักรทดแทนการนำเข้า">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Industrial Technology & Innovation</div>
+          <h2 class="slide-title">วิศวกรรมย้อนรอย (Reverse Engineering) ในงานเมคคาทรอนิกส์</h2>
+          <div class="slide-subtitle">การศึกษาสืบย้อนจากชิ้นงานต้นแบบที่มีอยู่เดิม
+            เพื่อสร้างนวัตกรรมใหม่และการพึ่งพาตนเอง</div>
+        </div>
+        <div class="slide-badge-category">เทคโนโลยีขั้นสูง</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="card card-accent" style="border-left-color: var(--secondary);">
+            <div class="card-title"><span class="card-icon">🔬</span> วิศวกรรมย้อนรอย (Reverse Engineering - RE)
+              คืออะไร?</div>
+            <div class="card-text">
+              กระบวนการพัฒนาโดยใช้การวิเคราะห์สืบย้อนกลับจากชิ้นงานต้นแบบที่มีอยู่เดิม โดยศึกษาทั้งชนิดวัสดุ มิติขนาด
+              กระบวนการผลิต และกลไกการทำงาน เพื่อนำข้อมูลมาปรับปรุง แก้ไขข้อบกพร่อง หรือต่อยอดเป็นนวัตกรรมใหม่
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="card-icon">🇹🇭</span> ประโยชน์สำคัญต่อภาคอุตสาหกรรมไทย</div>
+            <div class="card-text">
+              <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                <li><strong>ลดต้นทุนเครื่องจักร:</strong> พัฒนาเครื่องจักรทดแทนการนำเข้าที่มีราคาสูงจากต่างประเทศ</li>
+                <li><strong>ซ่อมบำรุงอะไหล่:</strong>
+                  สร้างชิ้นส่วนทดแทนสำหรับเครื่องจักรเก่าที่ผู้ผลิตรายเดิมยกเลิกสายการผลิตไปแล้ว</li>
+                <li><strong>กลไก 3 ขั้นของไทย:</strong> <em>เทศในไทย</em> (ดูดซับเทคโนโลยี) ➔ <em>ไทยในไทย</em> (ผลิต
+                  Local Content) ➔ <em>ไทยในเทศ</em> (ส่งออกแข่งขันระดับโลก)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 13px; color: #6ee7b7;">
+            ⚖️ <strong>ความถูกต้องทางกฎหมาย:</strong> ได้รับการคุ้มครองตาม พ.ร.บ.ความลับทางการค้า พ.ศ. 2545 มาตรา 7
+            หากเป็นการศึกษาและวิเคราะห์ผลิตภัณฑ์ที่ได้มาอย่างสุจริต
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="img-box">
+            <img src="images/img_028.jpg" alt="Reverse Engineering Case Study: B-29 to Tu-4">
+            <div class="img-caption">กรณีศึกษาประวัติศาสตร์: การย้อนรอยเทคโนโลยีอากาศยานจาก Boeing B-29 สู่ Tupolev Tu-4
+            </div>
+          </div>
+          <div class="img-box">
+            <img src="images/img_025.jpg" alt="Reverse Engineering Benefits: Technology, Economy, Society">
+            <div class="img-caption">แผนภาพประโยชน์ของวิศวกรรมย้อนรอยต่อมิติเทคโนโลยี เศรษฐกิจ และสังคม</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 21: Interactive Exercise (4 Questions) -->
+    <section class="slide" id="slideExercise" data-title="แบบฝึกหัดทบทวนความรู้ (ส่งคำตอบให้ครู)"
+      data-notes="ให้นักศึกษาพิมพ์คำตอบแบบฝึกหัดทั้ง 4 ข้อแล้วกดส่งคำตอบเข้าสู่ระบบ จากนั้นครูสามารถเปิดดูคำตอบของเด็กแต่ละคนในโหมดครูผู้สอน หรือกดดูเฉลยเพื่ออธิบายหน้าชั้นเรียนได้">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Interactive Exercise (4 Questions)</div>
+          <h2 class="slide-title">แบบฝึกหัดทบทวนความรู้ท้ายบท (4 ข้อ)</h2>
+          <div class="slide-subtitle">พิมพ์คำตอบของนักศึกษาเพื่อส่งให้ครูผู้สอนตรวจและประเมินผล</div>
+        </div>
+        <div class="slide-badge-category">แบบฝึกหัดปฏิบัติ</div>
+      </div>
+
+      <div class="slide-body" style="flex-direction: column; gap: 16px;">
+        <!-- Shared Student Info Box -->
+        <div class="card" style="padding: 14px 18px; border-left: 4px solid var(--primary);">
+          <div class="form-grid" style="margin-bottom: 0;">
+            <div class="input-group">
+              <label for="exStudentId">รหัสนักศึกษา / เลขที่ *</label>
+              <input type="text" id="exStudentId" class="tech-input student-id-sync" placeholder="เช่น 6720101">
+            </div>
+            <div class="input-group">
+              <label for="exStudentName">ชื่อ - นามสกุล *</label>
+              <input type="text" id="exStudentName" class="tech-input student-name-sync" placeholder="เช่น นายสมชาย ใจดี">
+            </div>
+            <div class="input-group">
+              <label for="exStudentClass">กลุ่ม / ห้องเรียน</label>
+              <input type="text" id="exStudentClass" class="tech-input student-class-sync" placeholder="เช่น ปวช.1/1" value="ปวช.1/1">
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2col">
+          <!-- Exercise 1 -->
+          <div class="card quiz-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span class="tag-pill pill-blue">แบบฝึกหัดข้อที่ 1</span>
+              <button type="button" class="btn-icon teacher-only" style="padding: 3px 8px; font-size: 11.5px;" onclick="toggleAnswer(this.closest('.quiz-card'))">👁️ ดูเฉลย (ครู)</button>
+            </div>
+            <div style="font-weight: 600; font-family: var(--font-heading); margin-bottom: 8px;">
+              ไฟล์งานประเภทใดใน SOLIDWORKS ที่ใช้สำหรับขึ้นรูปชิ้นส่วนเดี่ยว 3 มิติ และมีนามสกุลไฟล์ว่าอะไร?
+            </div>
+            <textarea id="exAns1" class="tech-textarea" placeholder="พิมพ์คำตอบของคุณที่นี่... (เช่น ประเภทไฟล์ และนามสกุลไฟล์)"></textarea>
+            <div class="quiz-answer"
+              style="display: none; margin-top: 10px; padding: 10px; background: #fef3c7; border-radius: 6px; border-left: 3px solid var(--primary); font-size: 13.5px; color: var(--text-main);">
+              ✅ <strong>แนวคำตอบ:</strong> ไฟล์ประเภท <strong>Part</strong> นามสกุล <code>.sldprt</code>
+            </div>
+          </div>
+
+          <!-- Exercise 2 -->
+          <div class="card quiz-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span class="tag-pill pill-green">แบบฝึกหัดข้อที่ 2</span>
+              <button type="button" class="btn-icon teacher-only" style="padding: 3px 8px; font-size: 11.5px;" onclick="toggleAnswer(this.closest('.quiz-card'))">👁️ ดูเฉลย (ครู)</button>
+            </div>
+            <div style="font-weight: 600; font-family: var(--font-heading); margin-bottom: 8px;">
+              เมื่อสเก็ตช์ 2D เส้นเปลี่ยนเป็น "สีดำ" (Fully Defined) หมายความว่าอย่างไร และสำคัญอย่างไร?
+            </div>
+            <textarea id="exAns2" class="tech-textarea" placeholder="อธิบายความหมายของเส้นสีดำและความสำคัญ..."></textarea>
+            <div class="quiz-answer"
+              style="display: none; margin-top: 10px; padding: 10px; background: #dcfce7; border-radius: 6px; border-left: 3px solid var(--success); font-size: 13.5px; color: var(--text-main);">
+              ✅ <strong>แนวคำตอบ:</strong> ขนาดและตำแหน่งของเส้นถูกล็อกพิกัดอย่างสมบูรณ์ ไม่สามารถขยับเคลื่อนที่ได้อีก ป้องกันชิ้นงานผิดรูป
+            </div>
+          </div>
+
+          <!-- Exercise 3 -->
+          <div class="card quiz-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span class="tag-pill pill-amber">แบบฝึกหัดข้อที่ 3</span>
+              <button type="button" class="btn-icon teacher-only" style="padding: 3px 8px; font-size: 11.5px;" onclick="toggleAnswer(this.closest('.quiz-card'))">👁️ ดูเฉลย (ครู)</button>
+            </div>
+            <div style="font-weight: 600; font-family: var(--font-heading); margin-bottom: 8px;">
+              หากต้องการประกอบเพลา (Spindle) เข้ากับรูเจาะของลูกล้อ (Roller) ต้องใช้เงื่อนไข Mate ชนิดใด?
+            </div>
+            <textarea id="exAns3" class="tech-textarea" placeholder="ระบุชื่อคำสั่ง Mate และเหตุผลสั้นๆ..."></textarea>
+            <div class="quiz-answer"
+              style="display: none; margin-top: 10px; padding: 10px; background: #fef3c7; border-radius: 6px; border-left: 3px solid var(--accent); font-size: 13.5px; color: var(--text-main);">
+              ✅ <strong>แนวคำตอบ:</strong> ใช้คำสั่ง <strong>Concentric Mate</strong> (ร่วมแกนศูนย์กลาง) เพื่อล็อกแนวแกนของเพลาและรูเจาะให้ตรงกัน
+            </div>
+          </div>
+
+          <!-- Exercise 4 -->
+          <div class="card quiz-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span class="tag-pill pill-red">แบบฝึกหัดข้อที่ 4</span>
+              <button type="button" class="btn-icon teacher-only" style="padding: 3px 8px; font-size: 11.5px;" onclick="toggleAnswer(this.closest('.quiz-card'))">👁️ ดูเฉลย (ครู)</button>
+            </div>
+            <div style="font-weight: 600; font-family: var(--font-heading); margin-bottom: 8px;">
+              คำสั่ง Fillet และ Chamfer มีความแตกต่างกันอย่างไร และส่งผลต่อชิ้นงานอย่างไร?
+            </div>
+            <textarea id="exAns4" class="tech-textarea" placeholder="เปรียบเทียบความแตกต่างและประโยชน์ของทั้ง 2 คำสั่ง..."></textarea>
+            <div class="quiz-answer"
+              style="display: none; margin-top: 10px; padding: 10px; background: #fee2e2; border-radius: 6px; border-left: 3px solid var(--danger); font-size: 13.5px; color: var(--text-main);">
+              ✅ <strong>แนวคำตอบ:</strong> <strong>Fillet</strong> ลบมุมให้เป็นส่วนโค้งมน (ลดแรงเค้น) ส่วน <strong>Chamfer</strong> ปาดมุมเป็นแนวเอียง (นำร่องสวมเพลาและลบคม)
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 8px;">
+          <div id="exerciseStatusMsg" style="font-size: 14px; font-weight: 600; color: var(--text-muted);">
+            💡 กรอกคำตอบให้ครบทั้ง 4 ข้อแล้วกดส่ง (ทำต่อในแบบทดสอบ 20 ข้อได้ในหน้าถัดไป)
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-nav" id="btnSubmitExercise">
+              💾 ส่งคำตอบแบบฝึกหัด (4 ข้อ)
+            </button>
+            <button type="button" class="btn-nav btn-prev" onclick="jumpToSlideById('slideExam')">
+              ไปทำข้อสอบ 20 ข้อ →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 22: 20-Question Exam Workspace -->
+    <section class="slide" id="slideExam" data-title="แบบทดสอบวัดผล 20 ข้อ (Exam)"
+      data-notes="แบบทดสอบวัดผลการเรียนรู้จำนวน 20 ข้อ ครอบคลุมเนื้อหา SOLIDWORKS ทั้ง Part, Assembly, Drawing, คีย์ลัด และ Reverse Engineering คะแนนจะส่งเข้า Dashboard ของครูผู้สอนโดยอัตโนมัติ">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Final Assessment (20 Questions)</div>
+          <h2 class="slide-title">แบบทดสอบวัดผลหลังเรียน (20 ข้อ)</h2>
+          <div class="slide-subtitle">เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว (ระบบตรวจคะแนนอัตโนมัติและส่งผลให้ครูผู้สอน)</div>
+        </div>
+        <div class="slide-badge-category">ข้อสอบ 20 ข้อ</div>
+      </div>
+
+      <div class="slide-body" style="flex-direction: column; gap: 16px;">
+        <div class="exam-shell">
+          <!-- Student Info -->
+          <div class="card" style="padding: 14px 18px; border-left: 4px solid var(--primary);">
+            <div class="form-grid" style="margin-bottom: 0;">
+              <div class="input-group">
+                <label for="examStudentId">รหัสนักศึกษา / เลขที่ *</label>
+                <input type="text" id="examStudentId" class="tech-input student-id-sync" placeholder="เช่น 6720101">
+              </div>
+              <div class="input-group">
+                <label for="examStudentName">ชื่อ - นามสกุล *</label>
+                <input type="text" id="examStudentName" class="tech-input student-name-sync" placeholder="เช่น นายสมชาย ใจดี">
+              </div>
+              <div class="input-group">
+                <label for="examStudentClass">กลุ่ม / ห้องเรียน</label>
+                <input type="text" id="examStudentClass" class="tech-input student-class-sync" placeholder="เช่น ปวช.1/1" value="ปวช.1/1">
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Sticky Bar -->
+          <div class="exam-sticky-bar">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span class="tag-pill pill-amber" id="examAnsweredCount">ตอบแล้ว 0 / 20 ข้อ</span>
+              <span id="examServerModeBadge" style="font-size: 12.5px; color: var(--text-muted);">กำลังตรวจสอบการเชื่อมต่อ...</span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-icon" id="btnResetExam" style="display: none;">🔄 ทำใหม่อีกครั้ง</button>
+              <button type="button" class="btn-nav" id="btnSubmitExam">📤 ส่งคำตอบแบบทดสอบ (20 ข้อ)</button>
+            </div>
+          </div>
+
+          <!-- Exam Result Banner (shown after submit) -->
+          <div id="examResultBanner" class="card" style="display: none; border: 2px solid var(--success); background: #f0fdf4;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+              <div>
+                <div style="font-family: var(--font-heading); font-size: 20px; font-weight: 700; color: #166534;" id="examResultTitle">
+                  🎉 ส่งคำตอบเรียบร้อยแล้ว!
+                </div>
+                <div style="font-size: 14px; color: #15803d; margin-top: 4px;" id="examResultSub">
+                  ระบบได้บันทึกคะแนนของคุณเข้าสู่แดชบอร์ดครูผู้สอนแล้ว
+                </div>
+              </div>
+              <div style="text-align: center; background: #fff; padding: 10px 22px; border-radius: 12px; border: 1px solid #86efac;">
+                <div style="font-size: 12px; color: #166534; font-family: var(--font-heading);">คะแนนที่ได้</div>
+                <div style="font-family: var(--font-heading); font-size: 28px; font-weight: 700; color: #15803d;" id="examResultScore">0 / 20</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Questions Container -->
+          <div class="exam-q-list" id="examQuestionsContainer">
+            <!-- Dynamically rendered 20 questions -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 23: Summary & Checklist -->
+    <section class="slide" data-title="สรุปภาพรวมและข้อแนะนำ"
+      data-notes="สรุปกระบวนการทั้งหมด และมอบหมายภารกิจปฏิบัติการขึ้นรูปชิ้นงาน Roller Bracket ในห้องปฏิบัติการคอมพิวเตอร์">
+      <div class="slide-header">
+        <div>
+          <div class="slide-tag">Summary & Next Steps</div>
+          <h2 class="slide-title">สรุปภาพรวมกระบวนการเขียนแบบเมคคาทรอนิกส์</h2>
+          <div class="slide-subtitle">บันได 5 ขั้นสู่การเป็นช่างเทคนิคเขียนแบบมืออาชีพ</div>
+        </div>
+        <div class="slide-badge-category">บทสรุป</div>
+      </div>
+      <div class="slide-body">
+        <div class="col-left">
+          <div class="list-steps">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>กำหนดมาตรฐานและระนาบ (Setup & Plane)</strong>
+                <p>เลือกหน่วย MMGS ➔ เลือกระนาบที่เหมาะสม (Front/Top/Right) ➔ วางจุดอ้างอิงบน Origin</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>สเก็ตช์และล็อกพิกัด (Sketch & Constraints)</strong>
+                <p>วาดวงปิด ➔ ใส่ Geometric Relations ➔ กำหนด Smart Dimension จนเส้นเป็นสีดำ (Fully Defined)</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <strong>ขึ้นรูป 3D ตามลำดับ (Features Hierarchy)</strong>
+                <p>Extrude / Revolve สร้างเนื้อหลัก ➔ Cut เจาะรู ➔ เสริมครีบ Rib ➔ ตกแต่งด้วย Fillet & Chamfer</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <strong>ประกอบและทดสอบกลไก (Assembly & Verification)</strong>
+                <p>วางชิ้นหลัก (Fixed) ➔ ใส่ Mate ประกอบกลไก ➔ ตรวจจับการชนด้วย Interference Detection</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">5</div>
+              <div class="step-content">
+                <strong>ออกใบสั่งงานส่งฝ่ายผลิต (2D Drawing & BOM)</strong>
+                <p>จัดวางภาพฉาย 3 ด้าน ➔ ผ่าภาพตัด Section View ➔ ให้ขนาดพิกัดความเผื่อ ➔ แนบตาราง BOM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-right">
+          <div class="card"
+            style="width: 100%; border: 2px solid var(--primary); background: radial-gradient(circle at top, #fffbeb, var(--bg-card)); text-align: center; padding: 24px;">
+            <div style="font-size: 48px; margin-bottom: 8px;">🏆</div>
+            <h3 style="font-family: var(--font-heading); color: #b45309; font-size: 20px; margin-bottom: 8px;">
+              ภารกิจฝึกปฏิบัติในคาบถัดไป</h3>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; text-align: left;">
+              ให้นักศึกษาทุกคนเปิดคอมพิวเตอร์ประจำโต๊ะปฏิบัติการ และเริ่มขึ้นรูปชิ้นส่วนทั้ง 5 ชิ้นของชุด <strong>Roller
+                Bracket</strong> ตามขั้นตอนในคู่มือปฏิบัติการ แล้วนำมาประกอบเป็นชุดกลไกส่งอาจารย์ผู้สอน
+            </p>
+            <div
+              style="margin-top: 16px; padding: 10px; background: #fef3c7; border: 1px solid #fde68a; border-radius: 8px; font-family: var(--font-heading); color: #92400e; font-size: 13px;">
+              "ความแม่นยำของแบบ คือความปลอดภัยของเครื่องจักร"
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Bar Navigation -->
+  <footer class="bottom-bar">
+    <div class="nav-hints">
+      <span>คีย์ลัด:</span>
+      <span><span class="kbd">←</span> / <span class="kbd">→</span> เลื่อนสไลด์</span>
+      <span><span class="kbd">Space</span> ถัดไป</span>
+      <span><span class="kbd">O</span> ภาพรวม</span>
+      <span><span class="kbd">F</span> เต็มจอ</span>
+    </div>
+    <div class="controls-group">
+      <button class="btn-nav btn-prev" id="btnPrev" disabled>
+        ← ก่อนหน้า
+      </button>
+      <button class="btn-nav" id="btnNext">
+        ถัดไป →
+      </button>
+    </div>
+  </footer>
+
+  <!-- Speaker Notes Pane -->
+  <div class="notes-pane" id="notesPane">
+    <div class="notes-title">
+      <span>📝 บันทึกสคริปต์ผู้สอน (Presenter Notes)</span>
+    </div>
+    <div class="notes-content" id="notesText">
+      ยินดีต้อนรับนักศึกษา ปวช.1 สู่รายวิชางานเขียนแบบเมคคาทรอนิกส์
+    </div>
+  </div>
+
+  <!-- Overview Grid Modal -->
+  <div class="overview-modal" id="overviewModal">
+    <div class="overview-header">
+      <div style="font-family: var(--font-heading); font-size: 20px; font-weight: 700; color: #fef3c7;" id="overviewModalTitle">
+        ▦ ผังนำเสนอสไลด์ทั้งหมด (23 หน้า)
+      </div>
+      <button class="btn-icon" id="btnCloseOverview">✕ ปิดหน้าต่าง</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid">
+      <!-- Will be populated dynamically by JS -->
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Images -->
+  <div class="lightbox-modal" id="lightboxModal">
+    <button class="lightbox-close" id="btnCloseLightbox">✕</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Enlarged view">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- Teacher Login Modal -->
+  <div class="center-modal" id="teacherLoginModal">
+    <div class="modal-card">
+      <button class="lightbox-close" id="btnCloseLogin" style="top: 12px; right: 12px; width: 34px; height: 34px; font-size: 16px; background: var(--bg-card); color: var(--text-main);">✕</button>
+      <div style="text-align: center; margin-bottom: 18px;">
+        <div style="font-size: 38px; margin-bottom: 6px;">👩‍🏫</div>
+        <h3 style="font-family: var(--font-heading); font-size: 20px; color: var(--text-main);">เข้าสู่โหมดครูผู้สอน</h3>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">กรอกรหัสผ่านเพื่อดู Dashboard คะแนนและตรวจคำตอบนักศึกษา</p>
+      </div>
+      <form id="teacherLoginForm" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="input-group">
+          <label for="teacherPasswordInput">รหัสผ่านครูผู้สอน (Password)</label>
+          <input type="password" id="teacherPasswordInput" class="tech-input" placeholder="กรอกรหัสผ่าน..." autocomplete="current-password" required>
+        </div>
+        <div id="teacherLoginError" style="display: none; font-size: 13px; color: var(--danger); font-weight: 600;"></div>
+        <button type="submit" class="btn-nav" style="width: 100%; justify-content: center;">🔓 ปลดล็อกโหมดครูผู้สอน</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Teacher Dashboard Modal -->
+  <div class="dashboard-modal" id="teacherDashboardModal">
+    <div class="dashboard-panel">
+      <div class="dashboard-top">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <h2 style="font-family: var(--font-heading); font-size: 20px; color: var(--text-main);">📊 แดชบอร์ดครูผู้สอน (Teacher Dashboard)</h2>
+            <span class="tag-pill pill-green" id="dashSyncBadge">● เชื่อมต่อเซิร์ฟเวอร์</span>
+          </div>
+          <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">
+            ติดตามคะแนนรายบุคคล ตรวจคำตอบแบบฝึกหัด (4 ข้อ) และแบบทดสอบ (20 ข้อ) แบบเรียลไทม์
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-icon" id="btnDashRefresh">🔄 รีเฟรช</button>
+          <button class="btn-icon" id="btnDashExportCsv">📥 ส่งออก CSV</button>
+          <button class="btn-icon" id="btnDashClearAll" style="color: var(--danger); border-color: rgba(220,38,38,0.3);">🗑️ ล้างข้อมูล</button>
+          <button class="btn-nav" id="btnCloseDashboard" style="padding: 7px 14px; font-size: 13px;">✕ ปิด</button>
+        </div>
+      </div>
+
+      <div class="dashboard-body">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">👨‍🎓 นักศึกษาที่ส่งคำตอบแล้ว</span>
+            <span class="kpi-value" id="kpiTotalStudents">0 คน</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">📝 คะแนนเฉลี่ยแบบทดสอบ (20 ข้อ)</span>
+            <span class="kpi-value" id="kpiAvgExam">0.0 / 20</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">✏️ คะแนนเฉลี่ยแบบฝึกหัด (4 ข้อ)</span>
+            <span class="kpi-value" id="kpiAvgEx">0.0 / 4</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">🏆 อัตราผ่านเกณฑ์ (≥ 60%)</span>
+            <span class="kpi-value" id="kpiPassRate">0%</span>
+          </div>
+        </div>
+
+        <!-- Analytics Charts -->
+        <div class="analytics-grid">
+          <div class="card">
+            <div class="card-title" style="font-size: 16px;">📈 การกระจายคะแนนแบบทดสอบ (20 ข้อ)</div>
+            <div id="dashScoreDist"></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="font-size: 16px;">⚠️ ข้อสอบที่นักศึกษาตอบผิดบ่อยที่สุด</div>
+            <div id="dashMissedQuestions" style="font-size: 13px; color: var(--text-muted);">ยังไม่มีข้อมูลการส่งคำตอบ</div>
+          </div>
+        </div>
+
+        <!-- Filter & Student List -->
+        <div class="card" style="padding: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+            <div class="card-title" style="margin-bottom: 0; font-size: 16px;">📋 รายชื่อและคะแนนนักศึกษารายบุคคล</div>
+            <input type="text" id="dashSearchInput" class="tech-input" style="max-width: 280px;" placeholder="🔍 ค้นหารหัส, ชื่อ, หรือห้องเรียน...">
+          </div>
+
+          <!-- Desktop Table -->
+          <div class="table-wrap">
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th>รหัส นศ.</th>
+                  <th>ชื่อ - นามสกุล</th>
+                  <th>ห้อง</th>
+                  <th>แบบฝึกหัด (4)</th>
+                  <th>แบบทดสอบ (20)</th>
+                  <th>รวม (24)</th>
+                  <th>เกณฑ์</th>
+                  <th>เวลาที่ส่ง</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="dashTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Card List -->
+          <div class="mobile-student-cards" id="dashMobileList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Individual Student Inspector Modal -->
+  <div class="center-modal" id="studentInspectorModal" style="z-index: 220;">
+    <div class="modal-card wide">
+      <button class="lightbox-close" id="btnCloseInspector" style="top: 12px; right: 12px; width: 34px; height: 34px; font-size: 16px; background: var(--bg-card); color: var(--text-main);">✕</button>
+      <div id="inspectorHeader" style="margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;"></div>
+      <div id="inspectorBody" style="display: flex; flex-direction: column; gap: 18px;"></div>
+    </div>
+  </div>
+
+  <!-- Share Modal for Students -->
+  <div class="overview-modal" id="shareModal" style="justify-content: center; align-items: center;">
+    <div
+      style="background: var(--bg-surface); border: 1px solid var(--border-accent); border-radius: var(--radius-lg); padding: 28px 30px; max-width: 820px; width: 92vw; max-height: 88vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.7); position: relative;">
+      <button class="lightbox-close" id="btnCloseShare"
+        style="top: 15px; right: 15px; width: 36px; height: 36px; font-size: 18px; background: var(--bg-card); color: var(--text-main);">✕</button>
+
+      <div style="text-align: center; margin-bottom: 20px;">
+        <span class="tag-pill pill-blue" style="margin-bottom: 8px;">Online & Offline Access</span>
+        <h2 style="font-family: var(--font-heading); font-size: 22px; color: var(--text-main);">🌐
+          วิธีแชร์สไลด์ให้นักศึกษาเข้าดูและส่งคำตอบ</h2>
+        <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 4px;">
+          แนะนำให้รันผ่านไฟล์ <code>start-server.bat</code> ในห้องเรียนเพื่อให้นักศึกษาส่งคำตอบเข้าแดชบอร์ดครูได้ทันที</p>
+      </div>
+
+      <div id="shareModalGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+        <!-- Option 1: Local Classroom Wi-Fi -->
+        <div
+          style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+          <div style="font-size: 28px; margin-bottom: 6px;">📶</div>
+          <div
+            style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">
+            1. เปิดในห้องเรียน (Wi-Fi วิทยาลัย)
+          </div>
+          <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5;">
+            ดับเบิลคลิกไฟล์ <code>start-server.bat</code> บนเครื่องครู เด็กที่ต่อ Wi-Fi
+            เดียวกันสแกน QR Code เข้าทำข้อสอบส่งครูได้ทันที:
+          </div>
+
+          <!-- Dynamic QR Code & IP -->
+          <div
+            style="background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+            <img id="qrCodeImg"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=http://10.15.20.251:3000"
+              alt="QR Code สำหรับนักศึกษา" style="width: 140px; height: 140px; display: block;">
+          </div>
+          <div
+            style="font-family: var(--font-mono); font-size: 13px; background: #fef3c7; border: 1px solid var(--border-accent); padding: 6px 12px; border-radius: 6px; color: var(--primary-dark); width: 100%; word-break: break-all; margin-bottom: 8px;"
+            id="shareUrlText">
+            http://10.15.20.251:3000
+          </div>
+          <button class="btn-icon" id="btnCopyShareUrl" style="width: 100%; justify-content: center; font-size: 12px;">
+            📋 คัดลอกลิงก์
+          </button>
+        </div>
+
+        <!-- Option 2: Upload to Internet Free -->
+        <div
+          style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; text-align: left;">
+          <div style="font-size: 28px; margin-bottom: 6px; text-align: center;">☁️</div>
+          <div
+            style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--accent); margin-bottom: 6px; text-align: center;">
+            2. ช่องทางออนไลน์ / ออฟไลน์
+          </div>
+          <div style="font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px;">
+            สำหรับทบทวนบทเรียนที่บ้าน:
+          </div>
+          <div style="font-size: 12.5px; color: var(--text-main); display: flex; flex-direction: column; gap: 8px;">
+            <div
+              style="background: rgba(245, 158, 11, 0.08); padding: 8px; border-radius: 6px; border-left: 3px solid #f59e0b;">
+              <strong>วิธีที่ 1: Netlify Drop</strong><br>
+              เปิด <a href="https://app.netlify.com/drop" target="_blank"
+                style="color: #b45309;">app.netlify.com/drop</a> แล้วลากโฟลเดอร์ <code>c:\Antivity1</code> ไปวาง
+            </div>
+            <div
+              style="background: rgba(234, 88, 12, 0.08); padding: 8px; border-radius: 6px; border-left: 3px solid #ea580c;">
+              <strong>วิธีที่ 2: GitHub Pages</strong><br>
+              Push ไฟล์ขึ้น GitHub แล้วเปิดใช้งาน Pages ฟรี
+            </div>
+            <div
+              style="background: rgba(16, 185, 129, 0.08); padding: 8px; border-radius: 6px; border-left: 3px solid #10b981;">
+              <strong>วิธีที่ 3: ส่งไฟล์ ZIP</strong><br>
+              บีบอัดโฟลเดอร์ส่งทาง LINE / Classroom แตกไฟล์แล้วเปิด <code>index.html</code> ได้เลย
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <button class="btn-nav" id="btnGotIt" style="margin: 0 auto; padding: 8px 24px;">เข้าใจแล้ว ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & DATA (Exercises 4 ข้อ + Exam 20 ข้อ)
+    // =========================================================================
+    const TEACHER_PASS = '16356ball';
+    const LOCAL_STORAGE_KEY = 'sw_pvc1_submissions_v1';
+    const STUDENT_PROFILE_KEY = 'sw_pvc1_student_profile_v1';
+
+    const EXERCISE_QUESTIONS = [
+      {
+        id: 'ex1',
+        title: 'แบบฝึกหัดข้อที่ 1: ไฟล์งานประเภทใดใน SOLIDWORKS ที่ใช้ขึ้นรูปชิ้นส่วนเดี่ยว 3 มิติ และมีนามสกุลไฟล์ว่าอะไร?',
+        modelAnswer: 'ไฟล์ประเภท Part นามสกุล .sldprt',
+        keywords: ['part', 'sldprt']
+      },
+      {
+        id: 'ex2',
+        title: 'แบบฝึกหัดข้อที่ 2: เมื่อสเก็ตช์ 2D เส้นเปลี่ยนเป็น "สีดำ" (Fully Defined) หมายความว่าอย่างไร และสำคัญอย่างไร?',
+        modelAnswer: 'ขนาดและตำแหน่งของเส้นถูกล็อกพิกัดอย่างสมบูรณ์ ไม่สามารถขยับเคลื่อนที่ได้อีก ป้องกันชิ้นงานผิดรูป',
+        keywords: ['สมบูรณ์', 'fully', 'defined', 'ขยับ', 'ล็อก', 'ขนาด']
+      },
+      {
+        id: 'ex3',
+        title: 'แบบฝึกหัดข้อที่ 3: หากต้องการประกอบเพลา (Spindle) เข้ากับรูเจาะของลูกล้อ (Roller) ต้องใช้เงื่อนไข Mate ชนิดใด?',
+        modelAnswer: 'Concentric Mate (ร่วมแกนศูนย์กลาง) เพื่อล็อกแนวแกนของเพลาและรูเจาะให้ตรงกัน',
+        keywords: ['concentric', 'ศูนย์กลาง', 'ร่วมแกน']
+      },
+      {
+        id: 'ex4',
+        title: 'แบบฝึกหัดข้อที่ 4: คำสั่ง Fillet และ Chamfer มีความแตกต่างกันอย่างไร และส่งผลต่อชิ้นงานอย่างไร?',
+        modelAnswer: 'Fillet ลบมุมให้เป็นส่วนโค้งมน (ลดแรงเค้น) ส่วน Chamfer ปาดมุมเป็นแนวเอียง (นำร่องสวมเพลาและลบคม)',
+        keywords: ['โค้ง', 'เอียง', 'fillet', 'chamfer', 'ลบมุม']
+      }
+    ];
+
+    const EXAM_QUESTIONS = [
+      {
+        id: 1,
+        q: 'ข้อใดคือโปรแกรมที่ใช้เขียนแบบชิ้นส่วนเครื่องกล 3 มิติแบบ Parametric Feature-Based Solid Modeling ในบทเรียนนี้?',
+        options: ['Microsoft Paint', 'SOLIDWORKS', 'Adobe Premiere', 'Notepad++'],
+        answer: 1
+      },
+      {
+        id: 2,
+        q: 'นามสกุลไฟล์สำหรับ "ชิ้นส่วนเดี่ยว (Part)" ในโปรแกรม SOLIDWORKS คือข้อใด?',
+        options: ['.sldasm', '.slddrw', '.sldprt', '.dwg'],
+        answer: 2
+      },
+      {
+        id: 3,
+        q: 'หากต้องการนำชิ้นส่วนหลายชิ้นมาประกอบเป็นชุดกลไก ต้องสร้างไฟล์ประเภทใด และมีนามสกุลอะไร?',
+        options: ['Part (.sldprt)', 'Assembly (.sldasm)', 'Drawing (.slddrw)', 'Template (.prtdot)'],
+        answer: 1
+      },
+      {
+        id: 4,
+        q: 'กฎข้อแรกก่อนเริ่มสเก็ตช์งานเขียนแบบเครื่องกล ต้องตรวจสอบระบบหน่วยวัดที่มุมขวาล่างให้เป็นค่าใด?',
+        options: ['IPS (นิ้ว ปอนด์ วินาที)', 'CGS (เซนติเมตร กรัม วินาที)', 'MMGS (มิลลิเมตร กรัม วินาที)', 'MKS (เมตร กิโลกรัม วินาที)'],
+        answer: 2
+      },
+      {
+        id: 5,
+        q: 'หากลืมตั้งหน่วยเป็น MMGS แล้วเผลอเขียนแบบด้วยหน่วยนิ้ว (IPS) ชิ้นงานที่ผลิตได้จะมีขนาดผิดพลาดอย่างไร?',
+        options: ['เท่าเดิมไม่เปลี่ยนแปลง', 'ใหญ่กว่าแบบจริง 10 เท่า', 'ใหญ่กว่าแบบจริง 25.4 เท่า', 'เล็กกว่าแบบจริง 2 เท่า'],
+        answer: 2
+      },
+      {
+        id: 6,
+        q: 'ข้อใดคือความแตกต่างที่สำคัญที่สุดระหว่างแบบจำลอง 3 มิติ (3D) กับการเขียนแบบ 2 มิติ (2D)?',
+        options: ['3D มีเฉพาะแกน X และ Y', '3D มีแกน X, Y, Z และคำนวณปริมาตร/มวลของชิ้นงานได้', '2D สามารถคำนวณจุดศูนย์ถ่วงได้ดีกว่า', '3D ไม่สามารถสร้างภาพฉาย 2 มิติได้'],
+        answer: 1
+      },
+      {
+        id: 7,
+        q: 'ในการควบคุมเมาส์ 3 ปุ่มของ SOLIDWORKS การ "กดปุ่มลูกกลิ้งกลางค้างไว้แล้วขยับเมาส์" คือคำสั่งใด?',
+        options: ['ลบเส้นสเก็ตช์', 'หมุนมุมมองชิ้นงาน 3 มิติ (Rotate View)', 'บันทึกไฟล์อัตโนมัติ', 'เปิดหน้าต่างสร้างไฟล์ใหม่'],
+        answer: 1
+      },
+      {
+        id: 8,
+        q: 'แป้นพิมพ์ลัดใดใช้สำหรับเปิดหน้าต่างเลือกมุมมองมาตรฐาน (View Orientation) อย่างรวดเร็ว?',
+        options: ['ปุ่ม Esc', 'ปุ่ม Spacebar', 'ปุ่ม Delete', 'ปุ่ม Caps Lock'],
+        answer: 1
+      },
+      {
+        id: 9,
+        q: 'เพราะเหตุใดเราจึงควรเริ่มวาดโครงร่างแรกของชิ้นงานให้ผูกมัดกับจุดกำเนิด Origin (0, 0, 0)?',
+        options: ['เพื่อเปลี่ยนสีพื้นหลังหน้าจอ', 'เพื่อป้องกันไม่ให้ชิ้นงานลอยเคว้งและควบคุมพิกัดได้แม่นยำ', 'เพื่อให้โปรแกรมเปิดไฟล์เร็วขึ้น', 'เพื่อให้พิมพ์เอกสารไม่ต้องใช้หมึก'],
+        answer: 1
+      },
+      {
+        id: 10,
+        q: 'ในโหมด 2D Sketch เส้น "Centerline" มีหน้าที่หลักอย่างไร?',
+        options: ['ใช้ยืดเป็นเนื้อชิ้นงาน 3 มิติโดยตรง', 'ใช้เป็นเส้นร่างอ้างอิง แกนสมมาตร หรือแกนหมุน (ไม่เกิดเนื้อ 3D)', 'ใช้ตัดชิ้นงานออกจากกัน', 'ใช้ล็อกหน้าจอไม่ให้หมุน'],
+        answer: 1
+      },
+      {
+        id: 11,
+        q: 'คำสั่ง 2D Sketch ใดใช้สำหรับตัดเส้นส่วนเกินที่ไม่ต้องการออก?',
+        options: ['Smart Dimension', 'Trim Entities', 'Convert Entities', 'Circle'],
+        answer: 1
+      },
+      {
+        id: 12,
+        q: 'เมื่อกำหนดขนาดและตำแหน่งในโหมด 2D Sketch จนครบสมบูรณ์ เส้นสเก็ตช์จะเปลี่ยนเป็นสีใด?',
+        options: ['สีแดง (Over Defined)', 'สีน้ำเงิน (Under Defined)', 'สีดำ (Fully Defined)', 'สีเขียวอ่อน'],
+        answer: 2
+      },
+      {
+        id: 13,
+        q: 'หากเส้นสเก็ตช์ขึ้นเป็น "สีแดง หรือ สีเหลือง (Over Defined)" หมายถึงข้อใดและควรแก้ไขอย่างไร?',
+        options: ['ขนาดยังไม่ครบ ต้องใส่ขนาดเพิ่ม', 'กำหนดขนาดซ้ำซ้อนหรือขัดแย้งกัน ต้องลบขนาดส่วนเกินออก', 'ชิ้นงานพร้อมส่งโรงงานแล้ว', 'ลืมตั้งหน่วย MMGS'],
+        answer: 1
+      },
+      {
+        id: 14,
+        q: 'ความสัมพันธ์เรขาคณิต (Relation) ข้อใดใช้บังคับให้วงกลม 2 วงมีจุดศูนย์กลางร่วมกัน?',
+        options: ['Tangent', 'Perpendicular', 'Concentric', 'Horizontal'],
+        answer: 2
+      },
+      {
+        id: 15,
+        q: 'การขึ้นรูปด้วย Extruded Boss/Base แล้วเลือกเงื่อนไข "Mid Plane" มีข้อดีอย่างไร?',
+        options: ['ยืดชิ้นงานไปด้านเดียวเท่านั้น', 'ยืดเนื้อออก 2 ข้างอย่างสมมาตร ทำให้ระนาบกลางยังอยู่กึ่งกลางชิ้นงาน', 'เจาะรูทะลุชิ้นงานอัตโนมัติ', 'ลบเหลี่ยมมุมชิ้นงานทั้งหมด'],
+        answer: 1
+      },
+      {
+        id: 16,
+        q: 'ในการเจาะรูทะลุผ่านชิ้นงานทั้งแผ่น ควรเลือกเงื่อนไขใดในคำสั่ง Extruded Cut?',
+        options: ['Blind (ระบุตัวเลข)', 'Through All', 'Mid Plane', 'Draft Outward'],
+        answer: 1
+      },
+      {
+        id: 17,
+        q: 'ในใบงานชุด Roller Bracket ชิ้นส่วน "Spindle (เพลา)" และ "Roller (ลูกล้อ)" นิยมขึ้นรูปด้วยคำสั่งใดเพื่อความรวดเร็วในขั้นตอนเดียว?',
+        options: ['Extruded Cut', 'Revolved Boss/Base (หมุน 360 องศา)', 'Shell', 'Wrap'],
+        answer: 1
+      },
+      {
+        id: 18,
+        q: 'คำสั่งใดใช้สำหรับสร้าง "ครีบเสริมความแข็งแรง" ของขาตั้ง Bracket เพื่อป้องกันการแอ่นตัว?',
+        options: ['Rib', 'Fillet', 'Chamfer', 'Mirror'],
+        answer: 0
+      },
+      {
+        id: 19,
+        q: 'ในโหมด Assembly คำสั่ง "Interference Detection" มีประโยชน์อย่างไรก่อนนำไปผลิตจริง?',
+        options: ['ใช้เปลี่ยนสีชิ้นงานให้สวยงาม', 'ใช้ตรวจสอบจุดทับซ้อนหรือการชนกันของชิ้นส่วนที่ประกอบไม่เข้า', 'ใช้สร้างตารางรายการวัสดุ BOM', 'ใช้หมุนภาพ 3 มิติ'],
+        answer: 1
+      },
+      {
+        id: 20,
+        q: 'ข้อใดกล่าวถูกต้องเกี่ยวกับ "วิศวกรรมย้อนรอย (Reverse Engineering)" ตามกฎหมายไทย?',
+        options: ['ผิดกฎหมายทุกกรณีเพราะเป็นการลอกเลียนแบบ', 'ทำได้เฉพาะในต่างประเทศเท่านั้น', 'ไม่ผิดกฎหมายตาม พ.ร.บ.ความลับทางการค้า พ.ศ. 2545 มาตรา 7 หากได้ต้นแบบมาอย่างสุจริต', 'ต้องขออนุญาตจากกระทรวงกลาโหมทุกครั้ง'],
+        answer: 2
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & CORE REFERENCES
+    // =========================================================================
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+    let isTeacherMode = sessionStorage.getItem('sw_teacher_mode') === '1';
+    let backendOnline = false;
+    let dashboardSubmissions = [];
+    let dashPollTimer = null;
+
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const notesPane = document.getElementById('notesPane');
+    const notesText = document.getElementById('notesText');
+    const btnNotes = document.getElementById('btnNotes');
+    const overviewModal = document.getElementById('overviewModal');
+    const overviewGrid = document.getElementById('overviewGrid');
+    const btnOverview = document.getElementById('btnOverview');
+    const btnCloseOverview = document.getElementById('btnCloseOverview');
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const btnCloseLightbox = document.getElementById('btnCloseLightbox');
+    const btnFullscreen = document.getElementById('btnFullscreen');
+    const btnTheme = document.getElementById('btnTheme');
+    const btnModeSwitch = document.getElementById('btnModeSwitch');
+    const btnTeacherDash = document.getElementById('btnTeacherDash');
+    const btnJumpExam = document.getElementById('btnJumpExam');
+
+    // =========================================================================
+    // 3. SLIDE NAVIGATION
+    // =========================================================================
+    function updateSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= totalSlides) index = totalSlides - 1;
+      currentSlide = index;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentSlide);
+        if (i === currentSlide) slide.scrollTop = 0;
+      });
+
+      const padCurrent = (currentSlide + 1).toString().padStart(2, '0');
+      const padTotal = totalSlides.toString().padStart(2, '0');
+      slideCounter.textContent = `${padCurrent} / ${padTotal}`;
+
+      const progress = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${progress}%`;
+
+      btnPrev.disabled = currentSlide === 0;
+      btnNext.disabled = currentSlide === totalSlides - 1;
+
+      const notes = slides[currentSlide].getAttribute('data-notes') || 'ไม่มีบันทึกสำหรับสไลด์นี้';
+      notesText.innerHTML = notes;
+
+      document.querySelectorAll('.overview-item').forEach((item, i) => {
+        item.classList.toggle('current', i === currentSlide);
+      });
+
+      // Highlight mobile quick bar active tab
+      const activeId = slides[currentSlide].id;
+      const quickBtns = document.querySelectorAll('.mobile-quick-btn');
+      quickBtns.forEach(b => b.classList.remove('active'));
+      if (activeId === 'slideExercise' && quickBtns[1]) quickBtns[1].classList.add('active');
+      else if (activeId === 'slideExam' && quickBtns[2]) quickBtns[2].classList.add('active');
+      else if (quickBtns[0]) quickBtns[0].classList.add('active');
+    }
+
+    function jumpToSlideById(id) {
+      const idx = Array.from(slides).findIndex(s => s.id === id);
+      if (idx >= 0) updateSlide(idx);
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) updateSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) updateSlide(currentSlide - 1);
+    }
+
+    btnNext.addEventListener('click', nextSlide);
+    btnPrev.addEventListener('click', prevSlide);
+    if (btnJumpExam) btnJumpExam.addEventListener('click', () => jumpToSlideById('slideExam'));
+
+    function isAnyModalOpen() {
+      return document.querySelector('.overview-modal.active, .lightbox-modal.active, .dashboard-modal.active, .center-modal.active') !== null;
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+      if (lightboxModal.classList.contains('active')) {
+        if (e.key === 'Escape') closeLightbox();
+        return;
+      }
+      if (isAnyModalOpen()) {
+        if (e.key === 'Escape') {
+          overviewModal.classList.remove('active');
+          teacherLoginModal.classList.remove('active');
+          teacherDashboardModal.classList.remove('active');
+          studentInspectorModal.classList.remove('active');
+          shareModal.classList.remove('active');
+        }
+        return;
+      }
+
+      switch (e.key) {
+        case 'ArrowRight':
+        case 'PageDown':
+          e.preventDefault();
+          nextSlide();
+          break;
+        case 'ArrowLeft':
+        case 'PageUp':
+          e.preventDefault();
+          prevSlide();
+          break;
+        case 'Home':
+          e.preventDefault();
+          updateSlide(0);
+          break;
+        case 'End':
+          e.preventDefault();
+          updateSlide(totalSlides - 1);
+          break;
+        case 'f':
+        case 'F':
+          toggleFullscreen();
+          break;
+        case 'o':
+        case 'O':
+          toggleOverview();
+          break;
+        case 's':
+        case 'S':
+          if (isTeacherMode) toggleNotes();
+          break;
+      }
+    });
+
+    function buildOverview() {
+      overviewGrid.innerHTML = '';
+      const ovTitle = document.getElementById('overviewModalTitle');
+      if (ovTitle) ovTitle.textContent = `▦ ผังนำเสนอสไลด์ทั้งหมด (${totalSlides} หน้า)`;
+      slides.forEach((slide, i) => {
+        const title = slide.getAttribute('data-title') || `สไลด์ ${i + 1}`;
+        const item = document.createElement('div');
+        item.className = 'overview-item' + (i === currentSlide ? ' current' : '');
+        item.innerHTML = `
+          <div class="overview-num">หน้า ${(i + 1).toString().padStart(2, '0')}</div>
+          <div class="overview-item-title">${title}</div>
+        `;
+        item.addEventListener('click', () => {
+          updateSlide(i);
+          toggleOverview();
+        });
+        overviewGrid.appendChild(item);
+      });
+    }
+
+    function toggleOverview() {
+      const isActive = overviewModal.classList.toggle('active');
+      if (isActive) buildOverview();
+    }
+
+    if (btnOverview) btnOverview.addEventListener('click', toggleOverview);
+    if (btnCloseOverview) btnCloseOverview.addEventListener('click', toggleOverview);
+
+    function toggleNotes() {
+      notesPane.classList.toggle('active');
+    }
+    if (btnNotes) btnNotes.addEventListener('click', toggleNotes);
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => { });
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+    if (btnFullscreen) btnFullscreen.addEventListener('click', toggleFullscreen);
+
+    if (btnTheme) {
+      btnTheme.addEventListener('click', () => {
+        const currentTheme = document.body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'amber' : 'dark';
+        document.body.setAttribute('data-theme', newTheme);
+      });
+    }
+
+    document.querySelectorAll('.img-box img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        const captionElem = img.closest('.img-box').querySelector('.img-caption');
+        lightboxCaption.textContent = captionElem ? captionElem.textContent : '';
+        lightboxModal.classList.add('active');
+      });
+    });
+
+    function closeLightbox() {
+      lightboxModal.classList.remove('active');
+    }
+    btnCloseLightbox.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    function toggleAnswer(card) {
+      if (!isTeacherMode) return;
+      const answer = card.querySelector('.quiz-answer');
+      if (answer) {
+        const isHidden = answer.style.display === 'none' || answer.style.display === '';
+        answer.style.display = isHidden ? 'block' : 'none';
+      }
+    }
+
+    // Touch swipe (disabled while scrolling vertically or in modals/exam)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      if (isAnyModalOpen()) return;
+      const activeId = slides[currentSlide].id;
+      if (activeId === 'slideExam' || activeId === 'slideExercise') return;
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Share Modal
+    const btnShare = document.getElementById('btnShare');
+    const shareModal = document.getElementById('shareModal');
+    const btnCloseShare = document.getElementById('btnCloseShare');
+    const btnGotIt = document.getElementById('btnGotIt');
+    const btnCopyShareUrl = document.getElementById('btnCopyShareUrl');
+    const shareUrlText = document.getElementById('shareUrlText');
+    const qrCodeImg = document.getElementById('qrCodeImg');
+
+    function toggleShareModal() {
+      const isActive = shareModal.classList.toggle('active');
+      if (isActive && window.location.protocol.startsWith('http')) {
+        const currentUrl = window.location.origin;
+        shareUrlText.textContent = currentUrl;
+        qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentUrl)}`;
+      }
+    }
+    if (btnShare) btnShare.addEventListener('click', toggleShareModal);
+    if (btnCloseShare) btnCloseShare.addEventListener('click', toggleShareModal);
+    if (btnGotIt) btnGotIt.addEventListener('click', toggleShareModal);
+    if (shareModal) {
+      shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) toggleShareModal();
+      });
+    }
+    if (btnCopyShareUrl) {
+      btnCopyShareUrl.addEventListener('click', () => {
+        const text = shareUrlText.textContent.trim();
+        navigator.clipboard.writeText(text).then(() => {
+          btnCopyShareUrl.textContent = '✅ คัดลอกสำเร็จ!';
+          setTimeout(() => { btnCopyShareUrl.textContent = '📋 คัดลอกลิงก์'; }, 2000);
+        }).catch(() => alert('ลิงก์: ' + text));
+      });
+    }
+
+    // =========================================================================
+    // 4. ROLE & AUTHENTICATION (Student Mode vs Teacher Mode)
+    // =========================================================================
+    const teacherLoginModal = document.getElementById('teacherLoginModal');
+    const btnCloseLogin = document.getElementById('btnCloseLogin');
+    const teacherLoginForm = document.getElementById('teacherLoginForm');
+    const teacherPasswordInput = document.getElementById('teacherPasswordInput');
+    const teacherLoginError = document.getElementById('teacherLoginError');
+    const teacherDashboardModal = document.getElementById('teacherDashboardModal');
+    const btnCloseDashboard = document.getElementById('btnCloseDashboard');
+    const studentInspectorModal = document.getElementById('studentInspectorModal');
+    const btnCloseInspector = document.getElementById('btnCloseInspector');
+
+    function applyRoleUI() {
+      if (isTeacherMode) {
+        document.body.classList.add('is-teacher');
+        btnModeSwitch.className = 'mode-pill teacher';
+        btnModeSwitch.innerHTML = '👩‍🏫 โหมดครู (ออก)';
+        btnModeSwitch.title = 'คลิกเพื่อสลับกลับเป็นโหมดนักศึกษา';
+      } else {
+        document.body.classList.remove('is-teacher');
+        btnModeSwitch.className = 'mode-pill student';
+        btnModeSwitch.innerHTML = '👨‍🎓 โหมดนักศึกษา';
+        btnModeSwitch.title = 'คลิกเพื่อเข้าสู่โหมดครูผู้สอน';
+        notesPane.classList.remove('active');
+        teacherDashboardModal.classList.remove('active');
+        studentInspectorModal.classList.remove('active');
+        document.querySelectorAll('.quiz-answer').forEach(el => el.style.display = 'none');
+      }
+    }
+
+    btnModeSwitch.addEventListener('click', () => {
+      if (isTeacherMode) {
+        isTeacherMode = false;
+        sessionStorage.removeItem('sw_teacher_mode');
+        if (dashPollTimer) { clearInterval(dashPollTimer); dashPollTimer = null; }
+        applyRoleUI();
+      } else {
+        teacherLoginError.style.display = 'none';
+        teacherPasswordInput.value = '';
+        teacherLoginModal.classList.add('active');
+        setTimeout(() => teacherPasswordInput.focus(), 100);
+      }
+    });
+
+    btnCloseLogin.addEventListener('click', () => teacherLoginModal.classList.remove('active'));
+    teacherLoginModal.addEventListener('click', (e) => {
+      if (e.target === teacherLoginModal) teacherLoginModal.classList.remove('active');
+    });
+
+    teacherLoginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pw = teacherPasswordInput.value;
+      let valid = (pw === TEACHER_PASS);
+
+      if (backendOnline) {
+        try {
+          const res = await fetch('/api/verify-teacher', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: pw })
+          });
+          valid = res.ok;
+        } catch {
+          valid = (pw === TEACHER_PASS);
+        }
+      }
+
+      if (valid) {
+        isTeacherMode = true;
+        sessionStorage.setItem('sw_teacher_mode', '1');
+        teacherLoginModal.classList.remove('active');
+        applyRoleUI();
+        openTeacherDashboard();
+      } else {
+        teacherLoginError.textContent = '❌ รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
+        teacherLoginError.style.display = 'block';
+        teacherPasswordInput.select();
+      }
+    });
+
+    // =========================================================================
+    // 5. STUDENT PROFILE SYNC & BACKEND STORAGE
+    // =========================================================================
+    function syncStudentInputs(sourceSelector, value) {
+      document.querySelectorAll(sourceSelector).forEach(el => {
+        if (el.value !== value) el.value = value;
+      });
+      saveStudentProfileLocal();
+    }
+
+    function saveStudentProfileLocal() {
+      const profile = {
+        id: document.getElementById('examStudentId').value.trim(),
+        name: document.getElementById('examStudentName').value.trim(),
+        cls: document.getElementById('examStudentClass').value.trim()
+      };
+      localStorage.setItem(STUDENT_PROFILE_KEY, JSON.stringify(profile));
+    }
+
+    function loadStudentProfileLocal() {
+      try {
+        const raw = localStorage.getItem(STUDENT_PROFILE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.id) syncStudentInputs('.student-id-sync', p.id);
+        if (p.name) syncStudentInputs('.student-name-sync', p.name);
+        if (p.cls) syncStudentInputs('.student-class-sync', p.cls);
+      } catch { }
+    }
+
+    document.querySelectorAll('.student-id-sync').forEach(el => {
+      el.addEventListener('input', e => syncStudentInputs('.student-id-sync', e.target.value));
+    });
+    document.querySelectorAll('.student-name-sync').forEach(el => {
+      el.addEventListener('input', e => syncStudentInputs('.student-name-sync', e.target.value));
+    });
+    document.querySelectorAll('.student-class-sync').forEach(el => {
+      el.addEventListener('input', e => syncStudentInputs('.student-class-sync', e.target.value));
+    });
+
+    async function checkBackendHealth() {
+      const badge = document.getElementById('examServerModeBadge');
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch('/api/health', { cache: 'no-store' });
+          if (res.ok) {
+            backendOnline = true;
+            if (badge) {
+              badge.innerHTML = '🟢 เชื่อมต่อเซิร์ฟเวอร์ห้องเรียนแล้ว (ส่งผลถึงครูอัตโนมัติ)';
+              badge.style.color = '#15803d';
+            }
+            return;
+          }
+        } catch { }
+      }
+      backendOnline = false;
+      if (badge) {
+        badge.innerHTML = '🟡 โหมดออฟไลน์ (บันทึกในเครื่องนี้ — รัน start-server.bat เพื่อเชื่อมหลายเครื่อง)';
+        badge.style.color = '#b45309';
+      }
+    }
+
+    function readLocalSubmissions() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function writeLocalSubmissions(list) {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    async function saveStudentSubmission(payload) {
+      // Always save to localStorage first as backup
+      const localList = readLocalSubmissions();
+      const idx = localList.findIndex(s => s.studentId.toLowerCase() === payload.studentId.toLowerCase());
+      const now = new Date().toISOString();
+      const existing = idx >= 0 ? localList[idx] : {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        studentId: payload.studentId,
+        studentName: payload.studentName,
+        studentClass: payload.studentClass,
+        exerciseAnswers: {},
+        exerciseScore: null,
+        exerciseMax: 4,
+        examAnswers: {},
+        examScore: null,
+        examMax: 20,
+        createdAt: now
+      };
+
+      const merged = { ...existing, ...payload, updatedAt: now };
+      if (idx >= 0) localList[idx] = merged;
+      else localList.push(merged);
+      writeLocalSubmissions(localList);
+
+      if (backendOnline) {
+        try {
+          const res = await fetch('/api/submissions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            return { ok: true, server: true, submission: data.submission };
+          }
+        } catch { }
+      }
+      return { ok: true, server: false, submission: merged };
+    }
+
+    // =========================================================================
+    // 6. EXERCISE (4 QUESTIONS) SUBMISSION LOGIC
+    // =========================================================================
+    const btnSubmitExercise = document.getElementById('btnSubmitExercise');
+    const exerciseStatusMsg = document.getElementById('exerciseStatusMsg');
+
+    function autoScoreExercise(answersObj) {
+      let score = 0;
+      EXERCISE_QUESTIONS.forEach(q => {
+        const text = (answersObj[q.id] || '').toLowerCase().trim();
+        if (!text) return;
+        const matched = q.keywords.some(kw => text.includes(kw));
+        if (matched) score += 1;
+      });
+      return score;
+    }
+
+    btnSubmitExercise.addEventListener('click', async () => {
+      const studentId = document.getElementById('exStudentId').value.trim();
+      const studentName = document.getElementById('exStudentName').value.trim();
+      const studentClass = document.getElementById('exStudentClass').value.trim() || 'ปวช.1';
+
+      if (!studentId || !studentName) {
+        alert('กรุณากรอก "รหัสนักศึกษา" และ "ชื่อ - นามสกุล" ก่อนส่งคำตอบครับ');
+        document.getElementById('exStudentId').focus();
+        return;
+      }
+
+      const exerciseAnswers = {
+        ex1: document.getElementById('exAns1').value.trim(),
+        ex2: document.getElementById('exAns2').value.trim(),
+        ex3: document.getElementById('exAns3').value.trim(),
+        ex4: document.getElementById('exAns4').value.trim()
+      };
+
+      const emptyCount = Object.values(exerciseAnswers).filter(v => !v).length;
+      if (emptyCount > 0) {
+        if (!confirm(`คุณยังไม่ได้พิมพ์คำตอบอีก ${emptyCount} ข้อ ต้องการส่งคำตอบเลยหรือไม่?`)) return;
+      }
+
+      const exerciseScore = autoScoreExercise(exerciseAnswers);
+      btnSubmitExercise.disabled = true;
+      btnSubmitExercise.textContent = '⏳ กำลังบันทึก...';
+
+      const result = await saveStudentSubmission({
+        studentId,
+        studentName,
+        studentClass,
+        exerciseAnswers,
+        exerciseScore,
+        exerciseSubmittedAt: new Date().toISOString()
+      });
+
+      btnSubmitExercise.disabled = false;
+      btnSubmitExercise.textContent = '💾 ส่งคำตอบแบบฝึกหัด (4 ข้อ)';
+
+      if (result.ok) {
+        exerciseStatusMsg.innerHTML = `<span style="color: #15803d;">✅ ส่งคำตอบแบบฝึกหัดของ <strong>${escapeHtml(studentName)}</strong> สำเร็จแล้ว! (คะแนนเบื้องต้น ${exerciseScore}/4 — รอครูตรวจเพิ่มเติม)</span>`;
+      }
+    });
+
+    // =========================================================================
+    // 7. 20-QUESTION EXAM RENDERING & GRADING
+    // =========================================================================
+    const examQuestionsContainer = document.getElementById('examQuestionsContainer');
+    const examAnsweredCount = document.getElementById('examAnsweredCount');
+    const btnSubmitExam = document.getElementById('btnSubmitExam');
+    const btnResetExam = document.getElementById('btnResetExam');
+    const examResultBanner = document.getElementById('examResultBanner');
+    const examResultScore = document.getElementById('examResultScore');
+    const examResultTitle = document.getElementById('examResultTitle');
+    const examResultSub = document.getElementById('examResultSub');
+
+    const studentExamChoices = {};
+    let examSubmitted = false;
+    const THAI_CHOICES = ['ก', 'ข', 'ค', 'ง'];
+
+    function renderExamQuestions() {
+      examQuestionsContainer.innerHTML = '';
+      EXAM_QUESTIONS.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'exam-q-card';
+        card.id = `examQCard_${item.id}`;
+
+        const optionsHtml = item.options.map((opt, optIdx) => `
+          <label class="exam-option" id="examOpt_${item.id}_${optIdx}">
+            <input type="radio" name="exam_q_${item.id}" value="${optIdx}" ${studentExamChoices[item.id] === optIdx ? 'checked' : ''} ${examSubmitted ? 'disabled' : ''}>
+            <span><strong>${THAI_CHOICES[optIdx]}.</strong> ${escapeHtml(opt)}</span>
+          </label>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="exam-q-header">
+            <div class="exam-q-title"><span style="color: var(--primary); font-family: var(--font-mono);">ข้อ ${index + 1}.</span> ${escapeHtml(item.q)}</div>
+            <span class="tag-pill pill-amber" id="examQBadge_${item.id}" style="font-size: 11px; flex-shrink: 0;">ยังไม่ตอบ</span>
+          </div>
+          <div class="exam-options">${optionsHtml}</div>
+        `;
+
+        card.querySelectorAll(`input[name="exam_q_${item.id}"]`).forEach(radio => {
+          radio.addEventListener('change', (e) => {
+            if (examSubmitted) return;
+            const val = parseInt(e.target.value, 10);
+            studentExamChoices[item.id] = val;
+            card.classList.add('answered');
+            card.classList.remove('unanswered-highlight');
+            card.querySelectorAll('.exam-option').forEach(lbl => lbl.classList.remove('selected'));
+            e.target.closest('.exam-option').classList.add('selected');
+            const qBadge = document.getElementById(`examQBadge_${item.id}`);
+            if (qBadge) {
+              qBadge.textContent = `เลือก ${THAI_CHOICES[val]}`;
+              qBadge.className = 'tag-pill pill-green';
+            }
+            updateExamProgress();
+          });
+        });
+
+        examQuestionsContainer.appendChild(card);
+      });
+      updateExamProgress();
+    }
+
+    function updateExamProgress() {
+      const answered = Object.keys(studentExamChoices).length;
+      examAnsweredCount.textContent = `ตอบแล้ว ${answered} / ${EXAM_QUESTIONS.length} ข้อ`;
+    }
+
+    btnSubmitExam.addEventListener('click', async () => {
+      const studentId = document.getElementById('examStudentId').value.trim();
+      const studentName = document.getElementById('examStudentName').value.trim();
+      const studentClass = document.getElementById('examStudentClass').value.trim() || 'ปวช.1';
+
+      if (!studentId || !studentName) {
+        alert('กรุณากรอก "รหัสนักศึกษา" และ "ชื่อ - นามสกุล" ก่อนส่งข้อสอบครับ');
+        document.getElementById('examStudentId').focus();
+        return;
+      }
+
+      // Check unanswered
+      const missingIds = EXAM_QUESTIONS.filter(q => studentExamChoices[q.id] === undefined).map(q => q.id);
+      if (missingIds.length > 0) {
+        missingIds.forEach(id => {
+          const el = document.getElementById(`examQCard_${id}`);
+          if (el) el.classList.add('unanswered-highlight');
+        });
+        const firstMissing = document.getElementById(`examQCard_${missingIds[0]}`);
+        if (firstMissing) firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        alert(`คุณยังตอบข้อสอบไม่ครบ! เหลืออีก ${missingIds.length} ข้อ (กรอบสีแดง)`);
+        return;
+      }
+
+      // Grade exam
+      let score = 0;
+      EXAM_QUESTIONS.forEach(q => {
+        const chosen = studentExamChoices[q.id];
+        const isCorrect = (chosen === q.answer);
+        if (isCorrect) score += 1;
+
+        const badge = document.getElementById(`examQBadge_${q.id}`);
+        if (badge) {
+          badge.textContent = isCorrect ? '✅ ถูกต้อง' : `❌ ผิด (เฉลย ${THAI_CHOICES[q.answer]})`;
+          badge.className = isCorrect ? 'tag-pill pill-green' : 'tag-pill pill-red';
+        }
+        const chosenOpt = document.getElementById(`examOpt_${q.id}_${chosen}`);
+        const correctOpt = document.getElementById(`examOpt_${q.id}_${q.answer}`);
+        if (correctOpt) correctOpt.classList.add('correct-mark');
+        if (!isCorrect && chosenOpt) chosenOpt.classList.add('wrong-mark');
+      });
+
+      examSubmitted = true;
+      document.querySelectorAll('#examQuestionsContainer input[type="radio"]').forEach(r => r.disabled = true);
+      btnSubmitExam.style.display = 'none';
+      btnResetExam.style.display = 'inline-flex';
+
+      const pct = Math.round((score / EXAM_QUESTIONS.length) * 100);
+      const passed = pct >= 60;
+      examResultBanner.style.display = 'block';
+      examResultBanner.style.borderColor = passed ? '#16a34a' : '#d97706';
+      examResultBanner.style.background = passed ? '#f0fdf4' : '#fffbeb';
+      examResultScore.textContent = `${score} / ${EXAM_QUESTIONS.length} (${pct}%)`;
+      examResultScore.style.color = passed ? '#15803d' : '#b45309';
+      examResultTitle.textContent = passed ? `🎉 ยินดีด้วย ${studentName} ผ่านเกณฑ์การประเมิน!` : `📘 ${studentName} ส่งคำตอบแล้ว (ควรทบทวนเพิ่มเติม)`;
+
+      // Also include exercise answers if typed
+      const exerciseAnswers = {
+        ex1: document.getElementById('exAns1').value.trim(),
+        ex2: document.getElementById('exAns2').value.trim(),
+        ex3: document.getElementById('exAns3').value.trim(),
+        ex4: document.getElementById('exAns4').value.trim()
+      };
+      const hasAnyEx = Object.values(exerciseAnswers).some(v => v.length > 0);
+      const payload = {
+        studentId,
+        studentName,
+        studentClass,
+        examAnswers: { ...studentExamChoices },
+        examScore: score,
+        examSubmittedAt: new Date().toISOString()
+      };
+      if (hasAnyEx) {
+        payload.exerciseAnswers = exerciseAnswers;
+        payload.exerciseScore = autoScoreExercise(exerciseAnswers);
+      }
+
+      const saveRes = await saveStudentSubmission(payload);
+      examResultSub.textContent = saveRes.server
+        ? '✅ บันทึกคะแนนเข้าสู่เซิร์ฟเวอร์ห้องเรียน (แดชบอร์ดครูผู้สอน) เรียบร้อยแล้ว'
+        : '💾 บันทึกคะแนนในเครื่องนี้เรียบร้อยแล้ว (เชื่อมต่อเซิร์ฟเวอร์ครูเมื่ออยู่ในห้องเรียน)';
+      document.getElementById('slideExam').scrollTop = 0;
+    });
+
+    btnResetExam.addEventListener('click', () => {
+      if (!confirm('ต้องการล้างคำตอบและทำแบบทดสอบ 20 ข้อใหม่หรือไม่?')) return;
+      Object.keys(studentExamChoices).forEach(k => delete studentExamChoices[k]);
+      examSubmitted = false;
+      examResultBanner.style.display = 'none';
+      btnSubmitExam.style.display = 'inline-flex';
+      btnResetExam.style.display = 'none';
+      renderExamQuestions();
+    });
+
+    // =========================================================================
+    // 8. TEACHER DASHBOARD & INDIVIDUAL INSPECTOR
+    // =========================================================================
+    const btnDashRefresh = document.getElementById('btnDashRefresh');
+    const btnDashExportCsv = document.getElementById('btnDashExportCsv');
+    const btnDashClearAll = document.getElementById('btnDashClearAll');
+    const dashSearchInput = document.getElementById('dashSearchInput');
+
+    async function fetchSubmissionsForDashboard() {
+      const syncBadge = document.getElementById('dashSyncBadge');
+      if (backendOnline) {
+        try {
+          const res = await fetch('/api/submissions', {
+            headers: { 'X-Teacher-Auth': TEACHER_PASS },
+            cache: 'no-store'
+          });
+          if (res.ok) {
+            const data = await res.json();
+            dashboardSubmissions = data.submissions || [];
+            if (syncBadge) {
+              syncBadge.textContent = '🟢 เชื่อมต่อเซิร์ฟเวอร์ (Live)';
+              syncBadge.className = 'tag-pill pill-green';
+            }
+            renderDashboard();
+            return;
+          }
+        } catch { }
+      }
+      dashboardSubmissions = readLocalSubmissions();
+      if (syncBadge) {
+        syncBadge.textContent = '🟡 ข้อมูลในเครื่อง (Local)';
+        syncBadge.className = 'tag-pill pill-amber';
+      }
+      renderDashboard();
+    }
+
+    function openTeacherDashboard() {
+      if (!isTeacherMode) return;
+      teacherDashboardModal.classList.add('active');
+      fetchSubmissionsForDashboard();
+      if (dashPollTimer) clearInterval(dashPollTimer);
+      dashPollTimer = setInterval(() => {
+        if (teacherDashboardModal.classList.contains('active') && backendOnline) {
+          fetchSubmissionsForDashboard();
+        }
+      }, 5000);
+    }
+
+    if (btnTeacherDash) btnTeacherDash.addEventListener('click', openTeacherDashboard);
+    if (btnCloseDashboard) {
+      btnCloseDashboard.addEventListener('click', () => {
+        teacherDashboardModal.classList.remove('active');
+        if (dashPollTimer) { clearInterval(dashPollTimer); dashPollTimer = null; }
+      });
+    }
+    if (btnDashRefresh) btnDashRefresh.addEventListener('click', fetchSubmissionsForDashboard);
+    if (dashSearchInput) dashSearchInput.addEventListener('input', renderDashboard);
+
+    function renderDashboard() {
+      const list = dashboardSubmissions;
+      const total = list.length;
+
+      // KPI Calculations
+      const examList = list.filter(s => typeof s.examScore === 'number');
+      const exList = list.filter(s => typeof s.exerciseScore === 'number');
+      const avgExam = examList.length ? (examList.reduce((a, b) => a + b.examScore, 0) / examList.length).toFixed(1) : '0.0';
+      const avgEx = exList.length ? (exList.reduce((a, b) => a + b.exerciseScore, 0) / exList.length).toFixed(1) : '0.0';
+      const passCount = examList.filter(s => s.examScore >= 12).length;
+      const passRate = examList.length ? Math.round((passCount / examList.length) * 100) : 0;
+
+      document.getElementById('kpiTotalStudents').textContent = `${total} คน`;
+      document.getElementById('kpiAvgExam').textContent = `${avgExam} / 20`;
+      document.getElementById('kpiAvgEx').textContent = `${avgEx} / 4`;
+      document.getElementById('kpiPassRate').textContent = `${passRate}%`;
+
+      // Score distribution
+      const ranges = [
+        { label: 'ดีมาก (16 - 20)', count: examList.filter(s => s.examScore >= 16).length, color: '#16a34a' },
+        { label: 'ผ่านเกณฑ์ (12 - 15)', count: examList.filter(s => s.examScore >= 12 && s.examScore <= 15).length, color: '#d97706' },
+        { label: 'พอใช้ (8 - 11)', count: examList.filter(s => s.examScore >= 8 && s.examScore <= 11).length, color: '#f59e0b' },
+        { label: 'ปรับปรุง (0 - 7)', count: examList.filter(s => s.examScore < 8).length, color: '#dc2626' }
+      ];
+      const maxRange = Math.max(1, ...ranges.map(r => r.count));
+      document.getElementById('dashScoreDist').innerHTML = ranges.map(r => `
+        <div class="bar-row">
+          <span style="width: 130px; font-weight: 600;">${r.label}</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: ${(r.count / maxRange) * 100}%; background: ${r.color};"></div>
+          </div>
+          <span style="width: 45px; text-align: right; font-family: var(--font-mono); font-weight: 700;">${r.count} คน</span>
+        </div>
+      `).join('');
+
+      // Missed questions analysis
+      const missedEl = document.getElementById('dashMissedQuestions');
+      if (examList.length === 0) {
+        missedEl.innerHTML = 'ยังไม่มีนักศึกษาส่งแบบทดสอบ 20 ข้อ';
+      } else {
+        const missCounts = EXAM_QUESTIONS.map(q => {
+          let wrong = 0;
+          examList.forEach(s => {
+            if (s.examAnswers && s.examAnswers[q.id] !== undefined && Number(s.examAnswers[q.id]) !== q.answer) {
+              wrong++;
+            }
+          });
+          return { id: q.id, q: q.q, wrong, pct: Math.round((wrong / examList.length) * 100) };
+        }).filter(x => x.wrong > 0).sort((a, b) => b.wrong - a.wrong).slice(0, 4);
+
+        if (missCounts.length === 0) {
+          missedEl.innerHTML = '<span style="color: #15803d; font-weight: 600;">🎉 ยอดเยี่ยม! นักศึกษาตอบถูกครบทุกข้อ</span>';
+        } else {
+          missedEl.innerHTML = missCounts.map(m => `
+            <div style="margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--border-color);">
+              <div style="display: flex; justify-content: space-between; font-weight: 600; color: var(--text-main);">
+                <span>ข้อ ${m.id}: ${escapeHtml(m.q.slice(0, 52))}...</span>
+                <span style="color: var(--danger);">ผิด ${m.wrong} คน (${m.pct}%)</span>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // Filter list
+      const kw = (dashSearchInput.value || '').toLowerCase().trim();
+      const filtered = list.filter(s =>
+        !kw ||
+        (s.studentId || '').toLowerCase().includes(kw) ||
+        (s.studentName || '').toLowerCase().includes(kw) ||
+        (s.studentClass || '').toLowerCase().includes(kw)
+      ).sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+
+      const tbody = document.getElementById('dashTableBody');
+      const mobileList = document.getElementById('dashMobileList');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; padding: 24px; color: var(--text-dim);">ยังไม่มีข้อมูลการส่งงานของนักศึกษา</td></tr>`;
+        mobileList.innerHTML = `<div style="text-align: center; padding: 20px; color: var(--text-dim);">ยังไม่มีข้อมูลการส่งงานของนักศึกษา</div>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(s => {
+        const exS = typeof s.exerciseScore === 'number' ? s.exerciseScore : '-';
+        const examS = typeof s.examScore === 'number' ? s.examScore : '-';
+        const totalS = (typeof s.exerciseScore === 'number' ? s.exerciseScore : 0) + (typeof s.examScore === 'number' ? s.examScore : 0);
+        const passed = typeof s.examScore === 'number' ? (s.examScore >= 12) : null;
+        const statusPill = passed === null ? `<span class="tag-pill pill-amber">ส่งเฉพาะแบบฝึกหัด</span>` : (passed ? `<span class="tag-pill pill-green">ผ่านเกณฑ์</span>` : `<span class="tag-pill pill-red">ควรทบทวน</span>`);
+        const timeStr = s.updatedAt ? new Date(s.updatedAt).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) : '-';
+
+        return `
+          <tr>
+            <td style="font-family: var(--font-mono); font-weight: 600;">${escapeHtml(s.studentId)}</td>
+            <td><strong>${escapeHtml(s.studentName)}</strong></td>
+            <td>${escapeHtml(s.studentClass || '-')}</td>
+            <td><strong>${exS}</strong> / 4</td>
+            <td><strong style="color: var(--primary);">${examS}</strong> / 20</td>
+            <td><strong>${totalS}</strong> / 24</td>
+            <td>${statusPill}</td>
+            <td>${timeStr}</td>
+            <td>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn-icon" style="padding: 4px 10px; font-size: 12px; background: #fef3c7; color: #92400e;" onclick="inspectStudent('${escapeAttr(s.studentId)}')">🔍 ตรวจคำตอบ</button>
+                <button class="btn-icon" style="padding: 4px 8px; font-size: 12px; color: var(--danger);" onclick="deleteStudentRecord('${escapeAttr(s.id || s.studentId)}')">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      mobileList.innerHTML = filtered.map(s => {
+        const exS = typeof s.exerciseScore === 'number' ? s.exerciseScore : '-';
+        const examS = typeof s.examScore === 'number' ? s.examScore : '-';
+        const totalS = (typeof s.exerciseScore === 'number' ? s.exerciseScore : 0) + (typeof s.examScore === 'number' ? s.examScore : 0);
+        return `
+          <div class="card" style="padding: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+              <div>
+                <div style="font-weight: 700; font-family: var(--font-heading); color: var(--text-main);">${escapeHtml(s.studentName)}</div>
+                <div style="font-size: 12px; color: var(--text-muted);">${escapeHtml(s.studentId)} | ${escapeHtml(s.studentClass || '-')}</div>
+              </div>
+              <span class="tag-pill pill-amber">${totalS} / 24 คะแนน</span>
+            </div>
+            <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">
+              ✏️ แบบฝึกหัด: <strong>${exS}/4</strong> &nbsp;|&nbsp; 📝 ข้อสอบ 20 ข้อ: <strong>${examS}/20</strong>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-nav" style="flex: 1; justify-content: center; padding: 6px 10px; font-size: 12.5px;" onclick="inspectStudent('${escapeAttr(s.studentId)}')">🔍 ตรวจคำตอบรายบุคคล</button>
+              <button class="btn-icon" style="color: var(--danger);" onclick="deleteStudentRecord('${escapeAttr(s.id || s.studentId)}')">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function inspectStudent(studentId) {
+      const s = dashboardSubmissions.find(x => x.studentId === studentId);
+      if (!s) return;
+
+      const exS = typeof s.exerciseScore === 'number' ? s.exerciseScore : 0;
+      const examS = typeof s.examScore === 'number' ? s.examScore : 0;
+
+      document.getElementById('inspectorHeader').innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <span class="tag-pill pill-blue">${escapeHtml(s.studentId)} | ${escapeHtml(s.studentClass || '-')}</span>
+            <h3 style="font-family: var(--font-heading); font-size: 22px; color: var(--text-main); margin-top: 4px;">
+              👤 ${escapeHtml(s.studentName)}
+            </h3>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <div class="kpi-card" style="padding: 8px 14px;">
+              <span class="kpi-label">แบบฝึกหัด (4 ข้อ)</span>
+              <span class="kpi-value" style="font-size: 20px;" id="inspExScoreVal">${typeof s.exerciseScore === 'number' ? exS : '-'} / 4</span>
+            </div>
+            <div class="kpi-card" style="padding: 8px 14px;">
+              <span class="kpi-label">ข้อสอบ (20 ข้อ)</span>
+              <span class="kpi-value" style="font-size: 20px;">${typeof s.examScore === 'number' ? examS : '-'} / 20</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Section 1: Exercise 4 answers + Teacher grading
+      const teacherScores = s.exerciseTeacherScores || {};
+      const exHtml = EXERCISE_QUESTIONS.map((q, idx) => {
+        const stuAns = (s.exerciseAnswers && s.exerciseAnswers[q.id]) ? s.exerciseAnswers[q.id] : '(นักศึกษายังไม่ได้ตอบข้อนี้)';
+        const defaultMark = teacherScores[q.id] !== undefined ? teacherScores[q.id] : (q.keywords.some(kw => stuAns.toLowerCase().includes(kw)) ? 1 : 0);
+        return `
+          <div class="card" style="padding: 12px 14px;">
+            <div style="font-weight: 600; font-size: 14px; color: var(--text-main); margin-bottom: 6px;">${escapeHtml(q.title)}</div>
+            <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 8px 10px; font-size: 13.5px; margin-bottom: 6px;">
+              <strong>คำตอบของนักศึกษา:</strong> ${escapeHtml(stuAns)}
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--text-muted);">
+              <span>💡 <em>แนวเฉลย: ${escapeHtml(q.modelAnswer)}</em></span>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span>คะแนนครู:</span>
+                <select class="tech-select inspector-ex-score" data-qid="${q.id}" style="width: auto; padding: 3px 8px; font-size: 12.5px;">
+                  <option value="1" ${defaultMark === 1 ? 'selected' : ''}>✅ 1 คะแนน</option>
+                  <option value="0" ${defaultMark === 0 ? 'selected' : ''}>❌ 0 คะแนน</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Section 2: 20-question breakdown
+      let examHtml = '';
+      if (!s.examAnswers || Object.keys(s.examAnswers).length === 0) {
+        examHtml = `<div class="card" style="text-align: center; color: var(--text-dim);">นักศึกษายังไม่ได้ส่งแบบทดสอบ 20 ข้อ</div>`;
+      } else {
+        examHtml = `<div class="grid-2col" style="gap: 10px;">` + EXAM_QUESTIONS.map((q, idx) => {
+          const chosen = s.examAnswers[q.id];
+          const isCorrect = Number(chosen) === q.answer;
+          const chosenText = chosen !== undefined ? `${THAI_CHOICES[chosen]}. ${q.options[chosen]}` : 'ไม่ได้ตอบ';
+          const correctText = `${THAI_CHOICES[q.answer]}. ${q.options[q.answer]}`;
+          return `
+            <div class="card" style="padding: 10px 12px; border-left: 4px solid ${isCorrect ? '#16a34a' : '#dc2626'};">
+              <div style="display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+                <strong style="font-size: 13px;">ข้อ ${idx + 1}. ${escapeHtml(q.q)}</strong>
+                <span class="tag-pill ${isCorrect ? 'pill-green' : 'pill-red'}" style="flex-shrink: 0; height: fit-content;">${isCorrect ? '✓ ถูก' : '✗ ผิด'}</span>
+              </div>
+              <div style="font-size: 12.5px; color: ${isCorrect ? '#15803d' : '#b91c1c'};">
+                ตอบ: ${escapeHtml(chosenText)}
+              </div>
+              ${!isCorrect ? `<div style="font-size: 12px; color: #15803d; margin-top: 2px;">เฉลย: ${escapeHtml(correctText)}</div>` : ''}
+            </div>
+          `;
+        }).join('') + `</div>`;
+      }
+
+      document.getElementById('inspectorBody').innerHTML = `
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <h4 style="font-family: var(--font-heading); font-size: 16px; color: var(--primary);">✏️ ส่วนที่ 1: คำตอบแบบฝึกหัดท้ายบท (4 ข้อ)</h4>
+            <button class="btn-nav" style="padding: 6px 14px; font-size: 12.5px;" onclick="saveInspectorGrades('${escapeAttr(s.studentId)}')">💾 บันทึกคะแนนแบบฝึกหัด</button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">${exHtml}</div>
+        </div>
+        <div>
+          <h4 style="font-family: var(--font-heading); font-size: 16px; color: var(--primary); margin-bottom: 10px;">📝 ส่วนที่ 2: ผลการตรวจแบบทดสอบ 20 ข้อ (รายข้อ)</h4>
+          ${examHtml}
+        </div>
+      `;
+
+      studentInspectorModal.classList.add('active');
+    }
+
+    async function saveInspectorGrades(studentId) {
+      const s = dashboardSubmissions.find(x => x.studentId === studentId);
+      if (!s) return;
+      const teacherScores = {};
+      let sum = 0;
+      document.querySelectorAll('.inspector-ex-score').forEach(sel => {
+        const val = parseInt(sel.value, 10);
+        teacherScores[sel.dataset.qid] = val;
+        sum += val;
+      });
+
+      await saveStudentSubmission({
+        studentId: s.studentId,
+        studentName: s.studentName,
+        studentClass: s.studentClass,
+        exerciseAnswers: s.exerciseAnswers || {},
+        exerciseScore: sum,
+        exerciseTeacherScores: teacherScores
+      });
+      document.getElementById('inspExScoreVal').textContent = `${sum} / 4`;
+      await fetchSubmissionsForDashboard();
+      alert(`✅ บันทึกคะแนนแบบฝึกหัดของ ${s.studentName} (${sum}/4) เรียบร้อยแล้ว`);
+    }
+
+    async function deleteStudentRecord(idOrStudentId) {
+      if (!confirm('ต้องการลบข้อมูลการส่งงานของนักศึกษารายนี้หรือไม่?')) return;
+      const localList = readLocalSubmissions().filter(s => s.id !== idOrStudentId && s.studentId !== idOrStudentId);
+      writeLocalSubmissions(localList);
+
+      if (backendOnline) {
+        try {
+          await fetch(`/api/submissions/${encodeURIComponent(idOrStudentId)}`, {
+            method: 'DELETE',
+            headers: { 'X-Teacher-Auth': TEACHER_PASS }
+          });
+        } catch { }
+      }
+      fetchSubmissionsForDashboard();
+    }
+
+    btnCloseInspector.addEventListener('click', () => studentInspectorModal.classList.remove('active'));
+    studentInspectorModal.addEventListener('click', (e) => {
+      if (e.target === studentInspectorModal) studentInspectorModal.classList.remove('active');
+    });
+
+    btnDashClearAll.addEventListener('click', async () => {
+      if (!confirm('⚠️ ยืนยันการลบข้อมูลคะแนนของนักศึกษาทั้งหมด? การกระทำนี้ไม่สามารถกู้คืนได้')) return;
+      writeLocalSubmissions([]);
+      if (backendOnline) {
+        try {
+          await fetch('/api/submissions', {
+            method: 'DELETE',
+            headers: { 'X-Teacher-Auth': TEACHER_PASS }
+          });
+        } catch { }
+      }
+      fetchSubmissionsForDashboard();
+    });
+
+    btnDashExportCsv.addEventListener('click', () => {
+      if (dashboardSubmissions.length === 0) {
+        alert('ยังไม่มีข้อมูลนักศึกษาสำหรับส่งออก');
+        return;
+      }
+      const headers = ['รหัสนักศึกษา', 'ชื่อ-นามสกุล', 'ห้องเรียน', 'คะแนนแบบฝึกหัด(4)', 'คะแนนแบบทดสอบ(20)', 'คะแนนรวม(24)', 'เวลาส่ง'];
+      const rows = dashboardSubmissions.map(s => {
+        const exS = typeof s.exerciseScore === 'number' ? s.exerciseScore : 0;
+        const examS = typeof s.examScore === 'number' ? s.examScore : 0;
+        return [
+          `"${(s.studentId || '').replace(/"/g, '""')}"`,
+          `"${(s.studentName || '').replace(/"/g, '""')}"`,
+          `"${(s.studentClass || '').replace(/"/g, '""')}"`,
+          exS,
+          examS,
+          exS + examS,
+          `"${s.updatedAt || ''}"`
+        ].join(',');
+      });
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `solidworks_scores_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    applyRoleUI();
+    loadStudentProfileLocal();
+    renderExamQuestions();
+    checkBackendHealth();
+    updateSlide(0);
+  </script>
+</body>
+
+</html>
